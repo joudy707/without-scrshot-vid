@@ -1,0 +1,38 @@
+"""T2 experiment: run grid detection on snapshots, save overlays/warps + CSV.
+Usage:  python experiments/t2_demo.py snapshots/paper1  [more files/folders]
+"""
+import sys, os, glob, csv
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import cv2
+from ar_wordsearch.grid import detect_grid, draw_overlay
+
+def collect(args):
+    files = []
+    for a in args:
+        files += sorted(glob.glob(os.path.join(a, "*.[pj][np]g"))) if os.path.isdir(a) else [a]
+    return files
+
+def main():
+    files = collect(sys.argv[1:])
+    if not files:
+        sys.exit(__doc__)
+    os.makedirs("results", exist_ok=True)
+    rows = []
+    for f in files:
+        img = cv2.imread(f)
+        if img is None:
+            continue
+        r = detect_grid(img)
+        base = os.path.splitext(os.path.basename(f))[0]
+        cv2.imwrite(f"results/t2_overlay_{base}.png", draw_overlay(img, r))
+        if r.found:
+            cv2.imwrite(f"results/t2_warp_{base}.png", r.warped)
+        rows.append([base, r.found, r.rows, r.cols, round(r.score, 3), round(r.ms, 1), r.reason])
+        print(rows[-1])
+    with open("results/t2_results.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["image", "found", "rows", "cols", "score", "ms", "reason"])
+        w.writerows(rows)
+
+if __name__ == "__main__":
+    main()
