@@ -59,6 +59,7 @@ class Overlay:
             return
         w, h = self.size
         mask = cv2.resize(free.astype(np.uint8) * 255, (w, h), interpolation=cv2.INTER_NEAREST)
+        mask = cv2.erode(mask, np.ones((15, 15), np.uint8))   # new: stop a bit before the hand
         mask = cv2.GaussianBlur(mask, (0, 0), CELL * 0.12).astype(np.float32) / 255
         src = np.dstack([(self.pm * mask[..., None]).astype(np.uint8),
                          (self.alpha * mask).astype(np.uint8)])

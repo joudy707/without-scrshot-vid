@@ -39,6 +39,7 @@ def draw_hud(frame, fps, timer, pipeline_ms, paused):
         lines.append("PAUSED")
     for i, text in enumerate(lines):
         put_text(frame, text, (10, 25 + i * 22))
+    return 25 + len(lines) * 22          # next free line, so debug text does not overlap
 
 
 def main():
@@ -80,17 +81,16 @@ def main():
             with timer.stage("overlay"):
                 overlay.build(pipe.found, words, *pipe.size, pipe.k)
                 overlay.render(shown, pipe.draw_quad, free)
+        next_y = draw_hud(shown, fps.fps, timer, pipe.stage_ms, paused)
         if debug:
             if pipe.quad is not None:
                 color = (0, 255, 255) if pipe.tracker.misses else (0, 255, 0)
                 cv2.polylines(shown, [pipe.quad.astype(np.int32)], True, color, 2)
-            draw_hud(shown, fps.fps, timer, pipe.stage_ms, paused)
-            put_text(shown, f"STATE: {pipe.status()}", (10, 25 + 22 * (len(timer.ms) + 2)), scale=0.8)
+            put_text(shown, f"STATE: {pipe.status()}", (10, next_y), scale=0.8)
             if free is not None:
-                put_text(shown, f"match {pipe.align:.2f}  hidden cells {int((~free).sum())}  "
+                put_text(shown, f"match {pipe.align:.2f}  hidden cells {pipe.hidden_cells}  "
                                 f"still {pipe.still}  misses {pipe.tracker.misses}",
-                         (10, 25 + 22 * (len(timer.ms) + 3)), scale=0.6)
-        draw_hud(shown, fps.fps, timer, pipe.stage_ms, paused)
+                         (10, next_y + 22), scale=0.6)
         status_bar(shown, words, pipe.found, pipe.status(), fps.fps, put_text)
         cv2.imshow("AR Word Search", shown)
 

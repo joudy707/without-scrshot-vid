@@ -54,12 +54,12 @@ def low_cells(cands, frac=0.2):
 
 
 def search_all(cands, words):
-    """{word: match or None}. Exact first, then 1-2 substitutions (words of 4+ letters)."""
+    """{word: match or None}. Exact first, then 1-2 substitutions (words of 3+ letters)."""
     low = low_cells(cands)
     out = {}
     for w in words:
         m = find_word(cands, w)
-        if m is None and len(w) >= 4:
+        if m is None and len(w) >= 3:
             m = find_word(cands, w, max_sub=1 if len(w) < 6 else 2, low=low)
         out[w] = m
     return out

@@ -10,6 +10,7 @@ from .search import search_all
 from .tracker import Tracker
 
 CELL, READS, RECHECK = 48, 3, 30
+SUB = 2             # occlusion is checked on SUB x SUB blocks per cell (finer than whole cells)
 SLICE = 0.03        # seconds of letter reading per frame, so the video never freezes
 
 
@@ -26,6 +27,7 @@ class Pipeline:
         self.best_sharp, self.since, self.changed = 0.0, 0, 0
         self.job, self.result, self.skip = None, None, 0
         self.ref_warp = self.job_warp = self.draw_quad = self.free = None
+        self.hidden_cells = 0
         self.fails, self.align, self.checks, self.bad, self.cool = 0, 1.0, 0, 0, 0
         self.cov, self.still = None, True
         self.stage_ms = {"detect": 0.0, "read": 0.0, "search": 0.0, "track": 0.0}
@@ -216,22 +218,75 @@ class Pipeline:
         if self.bad >= 4:                                   # nothing matches any more: another paper
             self.state = "LOST"
 
+    def _occlusion_ncc(self):
+        """Compare the current grid with the clean reference, both on SUB x SUB blocks per
+        cell and on whole cells. Returns (ncc, textured, cell_ncc, cell_textured)."""
+        rows, cols = self.size
+        n = 16                                  # pixels per cell before splitting into blocks
+        bs = n // SUB
+        cur = cv2.resize(self._warp(self.gray), (cols * n, rows * n), interpolation=cv2.INTER_AREA)
+        ref = cv2.resize(self.ref_warp, (cols * n, rows * n), interpolation=cv2.INTER_AREA)
+        cur, ref = cv2.GaussianBlur(cur, (5, 5), 0), cv2.GaussianBlur(ref, (5, 5), 0)
+
+        def scores(a, b):
+            textured = b.std(-1) > 4
+            a, b = a - a.mean(-1, keepdims=True), b - b.mean(-1, keepdims=True)
+            ncc = (a * b).sum(-1) / (np.sqrt((a * a).sum(-1) * (b * b).sum(-1)) + 1e-6)
+            return ncc, textured
+
+        def blocks(img):
+            return (img.astype(np.float32)
+                    .reshape(rows, SUB, bs, cols, SUB, bs)
+                    .transpose(0, 3, 1, 4, 2, 5)
+                    .reshape(rows, cols, SUB, SUB, bs * bs))
+
+        def cells(img):
+            return (img.astype(np.float32)
+                    .reshape(rows, n, cols, n)
+                    .transpose(0, 2, 1, 3)
+                    .reshape(rows, cols, n * n))
+
+        ncc, textured = scores(blocks(cur), blocks(ref))
+        cell_ncc, cell_textured = scores(cells(cur), cells(ref))
+        return ncc, textured, cell_ncc, cell_textured
+
     def free_cells(self):
-        """rows x cols boolean: False where something (a finger, a hand) covers the cell.
-        A moving or blurry paper makes every cell a little different, so the test is stricter then."""
+        """Mask of the warped grid that is safe to draw on: False where a hand/finger covers
+        the paper. It is rows*SUB x cols*SUB so the hidden area follows the hand instead of
+        erasing whole cells. A moving or blurry paper makes everything look different, so the
+        threshold is stricter then."""
         rows, cols = self.size
         if self.ref_warp is None:
-            return np.ones((rows, cols), bool)
-        ncc, textured = self._ncc(self.gray)
-        if textured.any() and np.median(ncc[textured]) < 0.5:   # box not on the grid: cannot tell
-            self.free = np.ones((rows, cols), bool)
+            self.free = np.ones((rows * SUB, cols * SUB), bool)
+            self.hidden_cells = 0
+            return self.free
+        ncc, textured, cell_ncc, cell_textured = self._occlusion_ncc()
+        if cell_textured.any() and np.median(cell_ncc[cell_textured]) < 0.5:   # box not on the grid: cannot tell
+            self.free = np.ones((rows * SUB, cols * SUB), bool)
+            self.hidden_cells = 0
             return self.free
         steady = self.still and self._sharp_now()
-        covered = textured & (ncc < (0.45 if steady else 0.2))
+        thr = 0.45 if steady else 0.2
+        covered = textured & (ncc < thr)
+        # If a whole cell no longer matches, hide all of it: this also covers blank parts of
+        # the cell that cannot be compared block by block, so a line cannot peek through a hand.
+        covered_cell = cell_textured & (cell_ncc < thr)
+        covered = covered | covered_cell[:, :, None, None]
         if self.cov is None or self.cov.shape != covered.shape:
             self.cov = np.zeros(covered.shape, int)
         self.cov = np.where(covered, self.cov + 1, 0)          # hidden only after 2 frames in a row
-        self.free = self.cov < 2
+        free = self.cov < 2
+        self.hidden_cells = int(((~free).mean(axis=(2, 3)) > 0.5).sum())
+        grid = free.transpose(0, 2, 1, 3).reshape(rows * SUB, cols * SUB)
+        # keep only hidden areas that touch the grid edge (a hand or pen comes from outside)
+        count, labels, stats, _ = cv2.connectedComponentsWithStats((~grid).astype(np.uint8), connectivity=8)
+        keep = np.zeros(count, bool)
+        height, width = grid.shape
+        for i in range(1, count):
+            x, y, w, h, area = stats[i]
+            touches_edge = x <= 1 or y <= 1 or x + w >= width - 1 or y + h >= height - 1
+            keep[i] = area >= 4 and touches_edge
+        self.free = ~keep[labels]
         return self.free
 
     def _sharp_now(self):

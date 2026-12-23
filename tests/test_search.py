@@ -82,4 +82,7 @@ if __name__ == "__main__":
     test_search()
     test_all_eight_directions_and_result_fields()
     test_word_file_loading()
+    test_tolerant_search_uses_low_confidence_alternatives_and_marks_doubt()
+    test_tolerant_search_rejects_alternative_in_confident_cell()
+    test_exact_match_is_not_marked_doubtful()
     print("search tests OK")
