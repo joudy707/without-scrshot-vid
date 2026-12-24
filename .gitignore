@@ -1,19 +1,14 @@
-# Ignore image files and generated visual outputs
-*.png
-*.jpg
-*.jpeg
-*.bmp
-*.gif
-*.tif
-*.tiff
-*.webp
+# Virtual environment — do not upload
+.venv/
+venv/
+env/
 
 # Python-generated files
 __pycache__/
 *.py[cod]
 
-# Local test and experiment outputs
-results/*
-snapshots/*
-!results/.gitkeep
-!snapshots/.gitkeep
+# Video files — do not upload
+*.mp4
+*.avi
+*.mov
+*.mkv

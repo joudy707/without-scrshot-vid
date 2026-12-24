@@ -1,0 +1,5 @@
+image,rotation_deg,exact_words,doubt_words,total_found,mean_confidence,chosen
+ambiguous_NSZHOX,0,5,0,5,0.968,True
+ambiguous_NSZHOX,90,0,0,0,0.591,False
+ambiguous_NSZHOX,180,5,0,5,0.952,False
+ambiguous_NSZHOX,270,0,0,0,0.592,False

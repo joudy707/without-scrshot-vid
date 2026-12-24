@@ -1,0 +1,13 @@
+{
+  "frames": 1047,
+  "full_detection_percent": 0.2,
+  "frames_with_grid_percent": 99.8,
+  "states_percent": {
+    "SEARCH": 0.1,
+    "LOCK": 0.1,
+    "READ": 4.6,
+    "TRACK": 95.2
+  },
+  "median_ms_per_frame": 18.3,
+  "median_fps": 54.6
+}

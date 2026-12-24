@@ -1,0 +1,8 @@
+image,category,expected_found,found,rows,cols,score,ms,reason,pass,overlay
+snapshots/rej1.png,negative: snapshots/rej*,False,False,0,0,0.0,106.8,no quad with regular rows/columns of letters,True,results/T2/t2_rejection_rej1.png
+snapshots/rej2.png,negative: snapshots/rej*,False,False,0,0,0.0,229.9,no quad with regular rows/columns of letters,True,results/T2/t2_rejection_rej2.png
+snapshots/rej3.jpg,negative: snapshots/rej*,False,False,0,0,0.0,36.5,no quad with regular rows/columns of letters,True,results/T2/t2_rejection_rej3.png
+snapshots/rej4.png,negative: snapshots/rej*,False,False,0,0,0.0,105.1,no quad with regular rows/columns of letters,True,results/T2/t2_rejection_rej4.png
+snapshots/snap_1798052388680.png,positive control,True,True,8,8,1.0,216.7,,True,results/T2/t2_rejection_snap_1798052388680.png
+snapshots/snap_1798050037411.png,positive control,True,True,10,10,1.0,140.9,,True,results/T2/t2_rejection_snap_1798050037411.png
+snapshots/snap_1798052645810.png,positive control,True,True,16,16,1.0,143.4,,True,results/T2/t2_rejection_snap_1798052645810.png

@@ -42,6 +42,8 @@ for angle in (0, 15, 30, 40, 50, 55, 60, 65, 70):                   # tilting th
     a = np.radians(angle)
     R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     H = T @ K0 @ R @ np.linalg.inv(K0) @ np.linalg.inv(T)
+    p = H @ [cx, cy, 1]                                   # keep the grid centre in place
+    H = np.array([[1, 0, cx - p[0] / p[2]], [0, 1, cy - p[1] / p[2]], [0, 0, 1.0]]) @ H
     tilted = cv2.warpPerspective(img, H, (w, h), borderValue=(120, 120, 120))
     cell, acc = accuracy(tilted)
     rows.append(("tilt", angle, cell, acc))
@@ -56,6 +58,8 @@ if g0.found and tracker.start(gray0, g0.quad):
         a = np.radians(angle)
         R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
         H = T @ K0 @ R @ np.linalg.inv(K0) @ np.linalg.inv(T)
+        p = H @ [cx, cy, 1]                                   # keep the grid centre in place
+        H = np.array([[1, 0, cx - p[0] / p[2]], [0, 1, cy - p[1] / p[2]], [0, 0, 1.0]]) @ H
         frame = cv2.warpPerspective(img, H, (w, h), borderValue=(120, 120, 120))
         quad = tracker.update(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
         if quad is None:
