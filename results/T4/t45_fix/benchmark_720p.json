@@ -1,0 +1,198 @@
+{
+  "opencv_threads": 1,
+  "capture_and_display_excluded": true,
+  "rows": [
+    {
+      "policy": "before",
+      "condition": "control",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 46.21814997517504,
+      "median_fps": 21.636521594592725,
+      "p95_ms": 73.73403001110998,
+      "detection_calls": 2,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    },
+    {
+      "policy": "before",
+      "condition": "shadow_soft35",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 49.437499983469024,
+      "median_fps": 20.227560057332617,
+      "p95_ms": 73.34446001041213,
+      "detection_calls": 32,
+      "warmup_detections": 2,
+      "measured_detection_percent": 20.0,
+      "states": {
+        "TRACK": 26,
+        "LOST": 16,
+        "SEARCH": 16,
+        "LOCK": 15,
+        "READ": 77
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": false,
+      "found_unchanged": false,
+      "reference_unchanged": false
+    },
+    {
+      "policy": "before",
+      "condition": "shadow_hard35",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 49.340449972078204,
+      "median_fps": 20.267346580055527,
+      "p95_ms": 105.82630999851972,
+      "detection_calls": 26,
+      "warmup_detections": 2,
+      "measured_detection_percent": 16.0,
+      "states": {
+        "TRACK": 30,
+        "LOST": 6,
+        "SEARCH": 29,
+        "LOCK": 7,
+        "READ": 78
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": false,
+      "found_unchanged": false,
+      "reference_unchanged": false
+    },
+    {
+      "policy": "before",
+      "condition": "occlude_center25",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 45.33684998750687,
+      "median_fps": 22.057112487426068,
+      "p95_ms": 73.68556499422992,
+      "detection_calls": 2,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "control",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 80.40929998969659,
+      "median_fps": 12.436372411252641,
+      "p95_ms": 107.67743000178595,
+      "detection_calls": 2,
+      "warmup_frames": 34,
+      "total_detection_percent": 1.0869565217391304,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "shadow_soft35",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 88.96724999067374,
+      "median_fps": 11.240091158317561,
+      "p95_ms": 119.99184498563406,
+      "detection_calls": 2,
+      "warmup_frames": 34,
+      "total_detection_percent": 1.0869565217391304,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 129,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "shadow_hard35",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 88.5310499870684,
+      "median_fps": 11.295472042250358,
+      "p95_ms": 120.52296997280789,
+      "detection_calls": 2,
+      "warmup_frames": 34,
+      "total_detection_percent": 1.0869565217391304,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 129,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "occlude_center25",
+      "resolution": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "median_ms": 78.01915000891313,
+      "median_fps": 12.817365991372082,
+      "p95_ms": 107.25342499499673,
+      "detection_calls": 2,
+      "warmup_frames": 34,
+      "total_detection_percent": 1.0869565217391304,
+      "warmup_detections": 2,
+      "measured_detection_percent": 0.0,
+      "states": {
+        "TRACK": 150
+      },
+      "normalized_frames": 0,
+      "matrix_unchanged": true,
+      "found_unchanged": true,
+      "reference_unchanged": true
+    }
+  ]
+}

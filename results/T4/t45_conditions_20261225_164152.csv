@@ -1,0 +1,55 @@
+condition,detection_calls,first_loss,frames_returned,frames_rmse_gt5,held_frames,last_quality,max_corner_rmse_px,max_hidden_cells,mode,reason,size,states
+control,,,80,0,0,{},0.011285306885838509,,tracker_original,,8,
+control,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.484375, 'coverage': 0.986818640078215, 'corner_uncertainty_px': 0.598389990167707, 'residual_px': 0.03561704195822633}",0.011285306885838509,,tracker_current,,8,
+control,0,,80,0,,,0.011285306885838509,0,pipeline_current,,8,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.190499946475029,,tracker_original,,8,
+occlude_left25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.5234375, 'coverage': 0.9868187083425476, 'corner_uncertainty_px': 0.5983902270610962, 'residual_px': 0.03561735190282688}",0.190499946475029,,tracker_current,,8,
+occlude_left25,0,,80,0,,,0.190499946475029,16,pipeline_current,,8,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.04059454798698425,,tracker_original,,8,
+occlude_center25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.4921875, 'coverage': 0.9868191532700041, 'corner_uncertainty_px': 0.5983899506466581, 'residual_px': 0.03562819238677285}",0.04059454798698425,,tracker_current,,8,
+occlude_center25,0,,80,0,,,0.04059454798698425,16,pipeline_current,,8,{'TRACK': 80}
+shadow_soft35,,35,35,14,8,{},72.60211181640625,,tracker_original,optical flow/recovery lost,8,
+shadow_soft35,,18,18,0,0,"{'visible_inliers': 51, 'visible_area': 121712.453125, 'coverage': 0.3722830911534961, 'corner_uncertainty_px': 9.561776042214337, 'residual_px': 0.16456962925608257}",1.5623666048049927,,tracker_current,unreliable corner extrapolation,8,
+shadow_soft35,10,18,20,0,,,1.5623666048049927,0,pipeline_current,unreliable corner extrapolation,8,"{'TRACK': 20, 'LOST': 5, 'SEARCH': 5, 'LOCK': 5, 'READ': 45}"
+shadow_hard35,,,80,0,0,{},0.8082823753356934,,tracker_original,,8,
+shadow_hard35,,26,26,0,0,"{'visible_inliers': 73, 'visible_area': 122013.140625, 'coverage': 0.31729199634107036, 'corner_uncertainty_px': 5.639973841067244, 'residual_px': 0.02915542461741059}",0.8082823753356934,,tracker_current,unreliable corner extrapolation,8,
+shadow_hard35,17,26,26,0,,,0.8082823753356934,12,pipeline_current,unreliable corner extrapolation,8,"{'TRACK': 26, 'LOST': 2, 'SEARCH': 28, 'LOCK': 2, 'READ': 22}"
+global_dim35,,25,25,11,8,{},16.069347381591797,,tracker_original,optical flow/recovery lost,8,
+global_dim35,,13,13,0,0,"{'visible_inliers': 39, 'visible_area': 123401.8125, 'coverage': 0.21767744307341516}",0.6991897821426392,,tracker_current,insufficient spatial support,8,
+global_dim35,14,13,28,0,,,1.0229719877243042,0,pipeline_current,insufficient spatial support,8,"{'TRACK': 28, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 31}"
+control,,,80,0,0,{},0.011119757778942585,,tracker_original,,10,
+control,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.78125, 'coverage': 0.9185629600797619, 'corner_uncertainty_px': 0.7078799824408791, 'residual_px': 0.034651455819227794}",0.011119757778942585,,tracker_current,,10,
+control,0,,80,0,,,0.011119757778942585,0,pipeline_current,,10,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.19468417763710022,,tracker_original,,10,
+occlude_left25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.734375, 'coverage': 0.9185631020936278, 'corner_uncertainty_px': 0.7078797275846682, 'residual_px': 0.03465925279656525}",0.19468417763710022,,tracker_current,,10,
+occlude_left25,0,,80,0,,,0.19468417763710022,25,pipeline_current,,10,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.15806347131729126,,tracker_original,,10,
+occlude_center25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.75, 'coverage': 0.9185630277930565, 'corner_uncertainty_px': 0.7078796361368945, 'residual_px': 0.03464943100590667}",0.15806347131729126,,tracker_current,,10,
+occlude_center25,0,,80,0,,,0.15806347131729126,25,pipeline_current,,10,{'TRACK': 80}
+shadow_soft35,,51,51,17,8,{},96.13697814941406,,tracker_original,optical flow/recovery lost,10,
+shadow_soft35,,21,21,0,0,"{'visible_inliers': 89, 'visible_area': 193581.125, 'coverage': 0.46454893910757056, 'corner_uncertainty_px': 5.2368908907616305, 'residual_px': 0.9187782278587081}",1.5433586835861206,,tracker_current,unreliable corner extrapolation,10,
+shadow_soft35,14,21,21,0,,,1.5433586835861206,0,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 21, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 38}"
+shadow_hard35,,,80,0,0,{},1.1936299800872803,,tracker_original,,10,
+shadow_hard35,,22,22,0,0,"{'visible_inliers': 111, 'visible_area': 192648.046875, 'coverage': 0.4170995926428335, 'corner_uncertainty_px': 5.1279165410457015, 'residual_px': 0.2487353909215171}",0.4142929017543793,,tracker_current,unreliable corner extrapolation,10,
+shadow_hard35,17,22,22,0,,,0.4142929017543793,10,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 22, 'LOST': 2, 'SEARCH': 22, 'LOCK': 4, 'READ': 30}"
+global_dim35,,,80,33,0,{},9.450724601745605,,tracker_original,,10,
+global_dim35,,17,17,0,0,"{'visible_inliers': 19, 'visible_area': 194156.015625, 'coverage': 0.4123009564231729, 'corner_uncertainty_px': 6.71866507037669, 'residual_px': 0.9266593221383114}",1.455263376235962,,tracker_current,unreliable corner extrapolation,10,
+global_dim35,6,17,32,15,,,6.436203479766846,0,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 32, 'LOST': 3, 'SEARCH': 3, 'LOCK': 3, 'READ': 39}"
+control,,,80,0,0,{},0.01088870968669653,,tracker_original,,16,
+control,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.296875, 'coverage': 0.9776134425717515, 'corner_uncertainty_px': 0.6759564019778472, 'residual_px': 0.018614133455919588}",0.01088870968669653,,tracker_current,,16,
+control,0,,80,0,,,0.01088870968669653,0,pipeline_current,,16,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.09453805536031723,,tracker_original,,16,
+occlude_left25,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.265625, 'coverage': 0.9776134379567815, 'corner_uncertainty_px': 0.6759560988602962, 'residual_px': 0.01859942784207679}",0.09453805536031723,,tracker_current,,16,
+occlude_left25,0,,80,0,,,0.09453805536031723,45,pipeline_current,,16,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.012054054997861385,,tracker_original,,16,
+occlude_center25,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.28125, 'coverage': 0.9776149863828185, 'corner_uncertainty_px': 0.6759568646986324, 'residual_px': 0.01858826845268065}",0.012054054997861385,,tracker_current,,16,
+occlude_center25,0,,80,0,,,0.012054054997861385,52,pipeline_current,,16,{'TRACK': 80}
+shadow_soft35,,37,37,13,8,{},15.673367500305176,,tracker_original,optical flow/recovery lost,16,
+shadow_soft35,,12,12,0,0,"{'visible_inliers': 75, 'visible_area': 151675.1875, 'coverage': 0.29137307910860505, 'corner_uncertainty_px': 8.541867528719724, 'residual_px': 0.06904747296299471}",0.039293598383665085,,tracker_current,unreliable corner extrapolation,16,
+shadow_soft35,16,12,12,0,,,0.039293598383665085,0,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 12, 'LOST': 8, 'SEARCH': 8, 'LOCK': 8, 'READ': 44}"
+shadow_hard35,,,80,0,0,{},0.15136000514030457,,tracker_original,,16,
+shadow_hard35,,25,25,0,0,"{'visible_inliers': 35, 'visible_area': 151595.078125, 'coverage': 0.588647904032999, 'corner_uncertainty_px': 7.752252070880442, 'residual_px': 0.00024732748313085903}",0.06592711061239243,,tracker_current,unreliable corner extrapolation,16,
+shadow_hard35,17,25,25,0,,,0.06592711061239243,22,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 25, 'LOST': 3, 'SEARCH': 19, 'LOCK': 5, 'READ': 28}"
+global_dim35,,25,25,10,8,{},31.418441772460938,,tracker_original,optical flow/recovery lost,16,
+global_dim35,,11,11,0,0,"{'visible_inliers': 55, 'visible_area': 151654.0625, 'coverage': 0.3601366854663059, 'corner_uncertainty_px': 6.493225101631505, 'residual_px': 0.2531921647174351}",0.01086968369781971,,tracker_current,unreliable corner extrapolation,16,
+global_dim35,14,11,11,0,,,0.01086968369781971,0,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 11, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 48}"

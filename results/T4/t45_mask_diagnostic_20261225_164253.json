@@ -1,0 +1,41 @@
+{
+  "isolated_mask_test": true,
+  "rows": [
+    {
+      "size": 8,
+      "condition": "occlude_left25",
+      "reported_hidden_cells": 16,
+      "actual_masked_fraction": 0.25
+    },
+    {
+      "size": 8,
+      "condition": "occlude_center25",
+      "reported_hidden_cells": 16,
+      "actual_masked_fraction": 0.0
+    },
+    {
+      "size": 10,
+      "condition": "occlude_left25",
+      "reported_hidden_cells": 25,
+      "actual_masked_fraction": 0.25
+    },
+    {
+      "size": 10,
+      "condition": "occlude_center25",
+      "reported_hidden_cells": 25,
+      "actual_masked_fraction": 0.0
+    },
+    {
+      "size": 16,
+      "condition": "occlude_left25",
+      "reported_hidden_cells": 47,
+      "actual_masked_fraction": 0.2001953125
+    },
+    {
+      "size": 16,
+      "condition": "occlude_center25",
+      "reported_hidden_cells": 54,
+      "actual_masked_fraction": 0.0
+    }
+  ]
+}

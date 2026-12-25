@@ -26,11 +26,15 @@ class Pipeline:
         self.matrix, self.found = None, {}
         self.best_sharp, self.since, self.changed = 0.0, 0, 0
         self.job, self.result, self.skip = None, None, 0
+        self._job_free = None
         self.ref_warp = self.job_warp = self.draw_quad = self.free = None
         self.hidden_cells = 0
         self.fails, self.align, self.checks, self.bad, self.cool = 0, 1.0, 0, 0, 0
         self.cov, self.still = None, True
         self.stage_ms = {"detect": 0.0, "read": 0.0, "search": 0.0, "track": 0.0}
+        self._frame_serial = 0
+        self._mask_serial = None
+        self._mask_reference_source = self._mask_reference = None
 
     def _measure(self, name, fn, *args):
         start = time.perf_counter()
@@ -40,6 +44,7 @@ class Pipeline:
             self.stage_ms[name] = (time.perf_counter() - start) * 1000
 
     def process(self, frame):
+        self._frame_serial += 1
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         for name in self.stage_ms:
             self.stage_ms[name] = 0.0
@@ -55,6 +60,8 @@ class Pipeline:
             return
         still = np.abs(self.quad - before).max() < 4
         self.gray, self.still = gray, still
+        if self.state == "TRACK" and self.ref_warp is not None:
+            self.free_cells()  # compute once, shared by replacement checking and rendering
         # smooth the corners we draw with (a jump of more than 40 px is a real move: follow it)
         if self.draw_quad is None or np.abs(self.quad - self.draw_quad).max() > 40:
             self.draw_quad = self.quad.copy()
@@ -75,6 +82,7 @@ class Pipeline:
         if due and still and not self.tracker.misses and self._sharp(gray):
             ks = range(4) if self.k is None else [self.k]
             self.job_warp = self._warp(gray)
+            self._job_free = self.free.copy() if self.state == "TRACK" and self.free is not None else None
             self.job = self._job(self.job_warp, ks)
 
     def _find(self, frame, gray):
@@ -147,8 +155,15 @@ class Pipeline:
         self.k, cands = self.result
         if self.state == "TRACK":
             self.since = 0
+            safe = None
+            mask = self._job_free if self._job_free is not None else self.free
+            if mask is not None:
+                # Mask is in the physical warp orientation; OCR candidates follow self.k.
+                safe = mask.reshape(self.size[0], SUB, self.size[1], SUB).all(axis=(1, 3))
+                safe = np.rot90(safe, self.k)
             sure = [(o[0][0], self.matrix[r][c]) for r, row in enumerate(cands)
-                    for c, o in enumerate(row) if o and o[0][1] > 0.75]
+                    for c, o in enumerate(row) if o and o[0][1] > 0.75
+                    and (safe is None or safe[r, c])]
             diff = sum(a != b for a, b in sure) / max(1, len(sure))
             self.changed = self.changed + 1 if diff > 0.3 else 0
             if self.changed >= 2:                           # another paper
@@ -224,8 +239,15 @@ class Pipeline:
         rows, cols = self.size
         n = 16                                  # pixels per cell before splitting into blocks
         bs = n // SUB
-        cur = cv2.resize(self._warp(self.gray), (cols * n, rows * n), interpolation=cv2.INTER_AREA)
-        ref = cv2.resize(self.ref_warp, (cols * n, rows * n), interpolation=cv2.INTER_AREA)
+        # Compare structure after the same background correction on both images. Raw
+        # intensity edges from a cast shadow should not be classified as missing letters.
+        cur = cv2.resize(remove_background(self._warp(self.gray)), (cols * n, rows * n),
+                         interpolation=cv2.INTER_AREA)
+        if self._mask_reference_source is not self.ref_warp:
+            self._mask_reference_source = self.ref_warp
+            self._mask_reference = cv2.resize(remove_background(self.ref_warp),
+                                              (cols * n, rows * n), interpolation=cv2.INTER_AREA)
+        ref = self._mask_reference
         cur, ref = cv2.GaussianBlur(cur, (5, 5), 0), cv2.GaussianBlur(ref, (5, 5), 0)
 
         def scores(a, b):
@@ -256,6 +278,9 @@ class Pipeline:
         erasing whole cells. A moving or blurry paper makes everything look different, so the
         threshold is stricter then."""
         rows, cols = self.size
+        if self._frame_serial and self._mask_serial == (self._frame_serial, id(self.ref_warp)):
+            return self.free
+        self._mask_serial = (self._frame_serial, id(self.ref_warp))
         if self.ref_warp is None:
             self.free = np.ones((rows * SUB, cols * SUB), bool)
             self.hidden_cells = 0
@@ -272,21 +297,24 @@ class Pipeline:
         # the cell that cannot be compared block by block, so a line cannot peek through a hand.
         covered_cell = cell_textured & (cell_ncc < thr)
         covered = covered | covered_cell[:, :, None, None]
+        grid = covered.transpose(0, 2, 1, 3).reshape(rows * SUB, cols * SUB).astype(np.uint8)
+        # Bridge isolated sub-cell gaps, including low-texture portions of a covered letter.
+        # Kernel spans one neighbouring sample in each direction (half a cell per sample).
+        grid = cv2.morphologyEx(grid, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        covered = grid.reshape(rows, SUB, cols, SUB).transpose(0, 2, 1, 3).astype(bool)
         if self.cov is None or self.cov.shape != covered.shape:
             self.cov = np.zeros(covered.shape, int)
-        self.cov = np.where(covered, self.cov + 1, 0)          # hidden only after 2 frames in a row
+        self.cov = np.where(covered, np.minimum(self.cov + 1, 2), 0)
         free = self.cov < 2
-        self.hidden_cells = int(((~free).mean(axis=(2, 3)) > 0.5).sum())
         grid = free.transpose(0, 2, 1, 3).reshape(rows * SUB, cols * SUB)
-        # keep only hidden areas that touch the grid edge (a hand or pen comes from outside)
+        # Persistent regions can lie wholly inside the grid (pen or fingertip).
         count, labels, stats, _ = cv2.connectedComponentsWithStats((~grid).astype(np.uint8), connectivity=8)
         keep = np.zeros(count, bool)
-        height, width = grid.shape
         for i in range(1, count):
-            x, y, w, h, area = stats[i]
-            touches_edge = x <= 1 or y <= 1 or x + w >= width - 1 or y + h >= height - 1
-            keep[i] = area >= 4 and touches_edge
+            area = stats[i, cv2.CC_STAT_AREA]
+            keep[i] = area >= 4
         self.free = ~keep[labels]
+        self.hidden_cells = int(((~self.free).reshape(rows, SUB, cols, SUB).mean(axis=(1, 3)) > 0.5).sum())
         return self.free
 
     def _sharp_now(self):

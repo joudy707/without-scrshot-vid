@@ -104,8 +104,8 @@ Or on specific files:
 .venv\Scripts\python.exe experiments\t2_demo.py snapshots\snap_1798050037411.png snapshots\snap_1798052388680.png snapshots\snap_1798052645810.png
 ```
 
-- Writes: `results\t2_results.csv`, `results\t2_overlay_*.png`, `results\t2_warp_*.png`
-  in `results\` root (organized copies in `results\T2\`).
+- Writes: `results\T2\t2_results.csv` (including `H` and `Hinv` columns),
+  `results\T2\t2_overlay_*.png`, and `results\T2\t2_warp_*.png`.
 
 **Rejection test** (no-grid photos must return “no grid”):
 

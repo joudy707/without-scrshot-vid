@@ -1,0 +1,55 @@
+condition,detection_calls,first_loss,frames_returned,frames_rmse_gt5,held_frames,last_quality,max_corner_rmse_px,max_hidden_cells,mode,reason,size,states
+control,,,80,0,0,{},0.011285306885838509,,tracker_original,,8,
+control,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.484375, 'coverage': 0.986818640078215, 'corner_uncertainty_px': 0.598389990167707, 'residual_px': 0.03561704195822633}",0.011285306885838509,,tracker_current,,8,
+control,0,,80,0,,,0.011285306885838509,0,pipeline_current,,8,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.190499946475029,,tracker_original,,8,
+occlude_left25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.5234375, 'coverage': 0.9868187083425476, 'corner_uncertainty_px': 0.5983902270610962, 'residual_px': 0.03561735190282688}",0.190499946475029,,tracker_current,,8,
+occlude_left25,0,,80,0,,,0.190499946475029,16,pipeline_current,,8,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.04059454798698425,,tracker_original,,8,
+occlude_center25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.4921875, 'coverage': 0.9868191532700041, 'corner_uncertainty_px': 0.5983899506466581, 'residual_px': 0.03562819238677285}",0.04059454798698425,,tracker_current,,8,
+occlude_center25,0,,80,0,,,0.04059454798698425,16,pipeline_current,,8,{'TRACK': 80}
+shadow_soft35,,,80,43,0,{},71.47884368896484,,tracker_original,,8,
+shadow_soft35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.5234375, 'coverage': 0.9868191566465909, 'corner_uncertainty_px': 0.5983899337326439, 'residual_px': 0.035610148790530316}",2.7816829681396484,,tracker_current,,8,
+shadow_soft35,0,,80,0,,,2.7816829681396484,0,pipeline_current,,8,{'TRACK': 80}
+shadow_hard35,,,80,0,0,{},0.8082823753356934,,tracker_original,,8,
+shadow_hard35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.5078125, 'coverage': 0.9868192190017407, 'corner_uncertainty_px': 0.5983900060228313, 'residual_px': 0.03560670013858056}",0.8082823753356934,,tracker_current,,8,
+shadow_hard35,0,,80,0,,,0.8082823753356934,0,pipeline_current,,8,{'TRACK': 80}
+global_dim35,,,80,45,0,{},54.09602737426758,,tracker_original,,8,
+global_dim35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 121987.5078125, 'coverage': 0.9868188987845259, 'corner_uncertainty_px': 0.5983897576407121, 'residual_px': 0.035610054331665204}",3.5415122509002686,,tracker_current,,8,
+global_dim35,0,,80,0,,,3.5415122509002686,0,pipeline_current,,8,{'TRACK': 80}
+control,,,80,0,0,{},0.011119757778942585,,tracker_original,,10,
+control,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.78125, 'coverage': 0.9185629600797619, 'corner_uncertainty_px': 0.7078799824408791, 'residual_px': 0.034651455819227794}",0.011119757778942585,,tracker_current,,10,
+control,0,,80,0,,,0.011119757778942585,0,pipeline_current,,10,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.19468417763710022,,tracker_original,,10,
+occlude_left25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.734375, 'coverage': 0.9185631020936278, 'corner_uncertainty_px': 0.7078797275846682, 'residual_px': 0.03465925279656525}",0.19468417763710022,,tracker_current,,10,
+occlude_left25,0,,80,0,,,0.19468417763710022,25,pipeline_current,,10,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.15806347131729126,,tracker_original,,10,
+occlude_center25,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.75, 'coverage': 0.9185630277930565, 'corner_uncertainty_px': 0.7078796361368945, 'residual_px': 0.03464943100590667}",0.15806347131729126,,tracker_current,,10,
+occlude_center25,0,,80,0,,,0.15806347131729126,25,pipeline_current,,10,{'TRACK': 80}
+shadow_soft35,,,80,16,0,{},96.13697814941406,,tracker_original,,10,
+shadow_soft35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.78125, 'coverage': 0.9185632027431969, 'corner_uncertainty_px': 0.7078799231301975, 'residual_px': 0.03466076051912626}",2.235339641571045,,tracker_current,,10,
+shadow_soft35,0,,80,0,,,2.235339641571045,0,pipeline_current,,10,{'TRACK': 80}
+shadow_hard35,,,80,0,0,{},1.1936299800872803,,tracker_original,,10,
+shadow_hard35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.75, 'coverage': 0.9185622189148089, 'corner_uncertainty_px': 0.7078796437553304, 'residual_px': 0.034659485795229567}",0.877187967300415,,tracker_current,,10,
+shadow_hard35,0,,80,0,,,0.877187967300415,0,pipeline_current,,10,{'TRACK': 80}
+global_dim35,,,80,33,0,{},9.450724601745605,,tracker_original,,10,
+global_dim35,,,80,0,0,"{'visible_inliers': 249, 'visible_area': 193168.71875, 'coverage': 0.918562691067184, 'corner_uncertainty_px': 0.7078796537279862, 'residual_px': 0.034665907625946284}",4.793362140655518,,tracker_current,,10,
+global_dim35,0,,80,0,,,4.793362140655518,0,pipeline_current,,10,{'TRACK': 80}
+control,,,80,0,0,{},0.01088870968669653,,tracker_original,,16,
+control,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.296875, 'coverage': 0.9776134425717515, 'corner_uncertainty_px': 0.6759564019778472, 'residual_px': 0.018614133455919588}",0.01088870968669653,,tracker_current,,16,
+control,0,,80,0,,,0.01088870968669653,0,pipeline_current,,16,{'TRACK': 80}
+occlude_left25,,,80,0,0,{},0.09453805536031723,,tracker_original,,16,
+occlude_left25,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.265625, 'coverage': 0.9776134379567815, 'corner_uncertainty_px': 0.6759560988602962, 'residual_px': 0.01859942784207679}",0.09453805536031723,,tracker_current,,16,
+occlude_left25,0,,80,0,,,0.09453805536031723,63,pipeline_current,,16,{'TRACK': 80}
+occlude_center25,,,80,0,0,{},0.012054054997861385,,tracker_original,,16,
+occlude_center25,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.28125, 'coverage': 0.9776149863828185, 'corner_uncertainty_px': 0.6759568646986324, 'residual_px': 0.01858826845268065}",0.012054054997861385,,tracker_current,,16,
+occlude_center25,0,,80,0,,,0.012054054997861385,64,pipeline_current,,16,{'TRACK': 80}
+shadow_soft35,,,80,19,0,{},16.21626091003418,,tracker_original,,16,
+shadow_soft35,,,80,3,0,"{'visible_inliers': 250, 'visible_area': 151589.296875, 'coverage': 0.9776134425717515, 'corner_uncertainty_px': 0.6759563972376493, 'residual_px': 0.018622866310082517}",5.440280914306641,,tracker_current,,16,
+shadow_soft35,2,,80,2,,,7.130099296569824,19,pipeline_current,,16,{'TRACK': 80}
+shadow_hard35,,,80,0,0,{},0.15136000514030457,,tracker_original,,16,
+shadow_hard35,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.328125, 'coverage': 0.9776146840811786, 'corner_uncertainty_px': 0.675956641980209, 'residual_px': 0.018600298650755052}",0.15155425667762756,,tracker_current,,16,
+shadow_hard35,0,,80,0,,,0.15155425667762756,0,pipeline_current,,16,{'TRACK': 80}
+global_dim35,,,80,2,0,{},31.418441772460938,,tracker_original,,16,
+global_dim35,,,80,0,0,"{'visible_inliers': 250, 'visible_area': 151589.265625, 'coverage': 0.9776133348822007, 'corner_uncertainty_px': 0.6759563539413802, 'residual_px': 0.018593497149668844}",0.6462181806564331,,tracker_current,,16,
+global_dim35,0,,80,0,,,0.6462181806564331,0,pipeline_current,,16,{'TRACK': 80}

@@ -1,0 +1,55 @@
+condition,detection_calls,first_loss,frames_returned,frames_rmse_gt5,held_frames,max_corner_rmse_px,max_hidden_cells,mode,reason,size,states
+control,,,80,0,0,0.011285306885838509,,tracker_original,,8,
+control,,,80,0,0,0.011285306885838509,,tracker_current,,8,
+control,0,,80,0,,0.011285306885838509,0,pipeline_current,,8,{'TRACK': 80}
+occlude_left25,,,80,0,0,0.2198486179113388,,tracker_original,,8,
+occlude_left25,,,80,0,0,0.2198486179113388,,tracker_current,,8,
+occlude_left25,0,,80,0,,0.2198486179113388,16,pipeline_current,,8,{'TRACK': 80}
+occlude_center25,,,80,0,0,0.04253294691443443,,tracker_original,,8,
+occlude_center25,,,80,0,0,0.04253294691443443,,tracker_current,,8,
+occlude_center25,0,,80,0,,0.04253294691443443,16,pipeline_current,,8,{'TRACK': 80}
+shadow_soft35,,35,35,14,8,72.60211181640625,,tracker_original,optical flow/recovery lost,8,
+shadow_soft35,,18,18,0,0,1.5623666048049927,,tracker_current,unreliable corner extrapolation,8,
+shadow_soft35,10,18,18,0,,1.5623666048049927,0,pipeline_current,unreliable corner extrapolation,8,"{'TRACK': 18, 'LOST': 5, 'SEARCH': 5, 'LOCK': 5, 'READ': 47}"
+shadow_hard35,,,80,0,0,0.8082823753356934,,tracker_original,,8,
+shadow_hard35,,26,26,0,0,0.8082823753356934,,tracker_current,unreliable corner extrapolation,8,
+shadow_hard35,17,26,26,0,,0.8082823753356934,12,pipeline_current,unreliable corner extrapolation,8,"{'TRACK': 26, 'LOST': 2, 'SEARCH': 28, 'LOCK': 2, 'READ': 22}"
+global_dim35,,25,25,11,8,16.069347381591797,,tracker_original,optical flow/recovery lost,8,
+global_dim35,,13,13,0,0,0.6991897821426392,,tracker_current,insufficient spatial support,8,
+global_dim35,14,13,24,0,,1.0229719877243042,0,pipeline_current,insufficient spatial support,8,"{'TRACK': 24, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 35}"
+control,,,80,0,0,0.011119757778942585,,tracker_original,,10,
+control,,,80,0,0,0.011119757778942585,,tracker_current,,10,
+control,0,,80,0,,0.011119757778942585,0,pipeline_current,,10,{'TRACK': 80}
+occlude_left25,,,80,0,0,0.21910911798477173,,tracker_original,,10,
+occlude_left25,,,80,0,0,0.21910911798477173,,tracker_current,,10,
+occlude_left25,0,,80,0,,0.21910911798477173,30,pipeline_current,,10,{'TRACK': 80}
+occlude_center25,,,80,0,0,0.12604601681232452,,tracker_original,,10,
+occlude_center25,,,80,0,0,0.12604601681232452,,tracker_current,,10,
+occlude_center25,0,,80,0,,0.12604601681232452,35,pipeline_current,,10,{'TRACK': 80}
+shadow_soft35,,51,51,17,8,96.13697814941406,,tracker_original,optical flow/recovery lost,10,
+shadow_soft35,,21,21,0,0,1.5433586835861206,,tracker_current,unreliable corner extrapolation,10,
+shadow_soft35,14,21,21,0,,1.5433586835861206,0,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 21, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 38}"
+shadow_hard35,,,80,0,0,1.1936299800872803,,tracker_original,,10,
+shadow_hard35,,22,22,0,0,0.4142929017543793,,tracker_current,unreliable corner extrapolation,10,
+shadow_hard35,17,22,22,0,,0.4142929017543793,10,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 22, 'LOST': 2, 'SEARCH': 22, 'LOCK': 4, 'READ': 30}"
+global_dim35,,,80,33,0,9.450724601745605,,tracker_original,,10,
+global_dim35,,17,17,0,0,1.455263376235962,,tracker_current,unreliable corner extrapolation,10,
+global_dim35,6,17,24,7,,6.436203479766846,0,pipeline_current,unreliable corner extrapolation,10,"{'TRACK': 24, 'LOST': 3, 'SEARCH': 3, 'LOCK': 3, 'READ': 47}"
+control,,,80,0,0,0.01088870968669653,,tracker_original,,16,
+control,,,80,0,0,0.01088870968669653,,tracker_current,,16,
+control,0,,80,0,,0.01088870968669653,0,pipeline_current,,16,{'TRACK': 80}
+occlude_left25,,,80,0,0,0.15164825320243835,,tracker_original,,16,
+occlude_left25,,,80,0,0,0.15164825320243835,,tracker_current,,16,
+occlude_left25,0,,80,0,,0.15164825320243835,47,pipeline_current,,16,{'TRACK': 80}
+occlude_center25,,,80,0,0,0.012122548185288906,,tracker_original,,16,
+occlude_center25,,,80,0,0,0.012122548185288906,,tracker_current,,16,
+occlude_center25,0,,80,0,,0.012122548185288906,52,pipeline_current,,16,{'TRACK': 80}
+shadow_soft35,,37,37,13,8,15.673367500305176,,tracker_original,optical flow/recovery lost,16,
+shadow_soft35,,12,12,0,0,0.039293598383665085,,tracker_current,unreliable corner extrapolation,16,
+shadow_soft35,16,12,12,0,,0.039293598383665085,0,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 12, 'LOST': 8, 'SEARCH': 8, 'LOCK': 8, 'READ': 44}"
+shadow_hard35,,,80,0,0,0.15136000514030457,,tracker_original,,16,
+shadow_hard35,,25,25,0,0,0.06592711061239243,,tracker_current,unreliable corner extrapolation,16,
+shadow_hard35,17,25,25,0,,0.06592711061239243,22,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 25, 'LOST': 3, 'SEARCH': 19, 'LOCK': 5, 'READ': 28}"
+global_dim35,,25,25,10,8,31.418441772460938,,tracker_original,optical flow/recovery lost,16,
+global_dim35,,11,11,0,0,0.01086968369781971,,tracker_current,unreliable corner extrapolation,16,
+global_dim35,14,11,11,0,,0.01086968369781971,0,pipeline_current,unreliable corner extrapolation,16,"{'TRACK': 11, 'LOST': 7, 'SEARCH': 7, 'LOCK': 7, 'READ': 48}"

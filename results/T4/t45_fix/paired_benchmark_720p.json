@@ -1,0 +1,191 @@
+{
+  "alternating_order": true,
+  "opencv_threads": 1,
+  "capture_display_excluded": true,
+  "rows": [
+    {
+      "policy": "before",
+      "condition": "control",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 13.504571299571134,
+      "median_ms": 74.04899998800829,
+      "p95_ms": 102.06823998596518,
+      "median_track_ms": 22.630349994869903,
+      "median_render_ms": 48.249099985696375,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 35,
+      "full_detection_percent": 1.0810810810810811,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "control",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 12.546720853513559,
+      "median_ms": 79.70209998893552,
+      "p95_ms": 108.88915997056753,
+      "median_track_ms": 22.713999991538003,
+      "median_render_ms": 43.31215002457611,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 34,
+      "full_detection_percent": 1.0869565217391304,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    },
+    {
+      "policy": "before",
+      "condition": "shadow_soft35",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 16.20372620574922,
+      "median_ms": 61.714200011920184,
+      "p95_ms": 110.42775000096299,
+      "median_track_ms": 23.691049980698153,
+      "median_render_ms": 3.8367999950423837,
+      "states": {
+        "TRACK": 21,
+        "LOST": 16,
+        "SEARCH": 16,
+        "LOCK": 15,
+        "READ": 82
+      },
+      "total_detections": 32,
+      "warmup_frames": 34,
+      "full_detection_percent": 17.391304347826086,
+      "measured_detection_percent": 20.0,
+      "recognition_reference_unchanged": false
+    },
+    {
+      "policy": "after",
+      "condition": "shadow_soft35",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 11.584029096821318,
+      "median_ms": 86.32575001684017,
+      "p95_ms": 121.19482001289725,
+      "median_track_ms": 32.823649991769344,
+      "median_render_ms": 40.12580000562593,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 34,
+      "full_detection_percent": 1.0869565217391304,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    },
+    {
+      "policy": "before",
+      "condition": "shadow_hard35",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 16.326583916497757,
+      "median_ms": 61.24980002641678,
+      "p95_ms": 167.49390998738815,
+      "median_track_ms": 23.952949995873496,
+      "median_render_ms": 3.8302000029943883,
+      "states": {
+        "TRACK": 21,
+        "LOST": 6,
+        "SEARCH": 29,
+        "LOCK": 7,
+        "READ": 87
+      },
+      "total_detections": 26,
+      "warmup_frames": 34,
+      "full_detection_percent": 14.130434782608695,
+      "measured_detection_percent": 16.0,
+      "recognition_reference_unchanged": false
+    },
+    {
+      "policy": "after",
+      "condition": "shadow_hard35",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 11.31629438538421,
+      "median_ms": 88.36815002723597,
+      "p95_ms": 122.46677001530767,
+      "median_track_ms": 35.46559999813326,
+      "median_render_ms": 40.70204999879934,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 34,
+      "full_detection_percent": 1.0869565217391304,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    },
+    {
+      "policy": "before",
+      "condition": "occlude_center25",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 14.147433235565783,
+      "median_ms": 70.6841999781318,
+      "p95_ms": 101.85546999855428,
+      "median_track_ms": 22.64629999990575,
+      "median_render_ms": 45.69810000248253,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 34,
+      "full_detection_percent": 1.0869565217391304,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    },
+    {
+      "policy": "after",
+      "condition": "occlude_center25",
+      "frames": 150,
+      "resolution": [
+        1280,
+        720
+      ],
+      "median_fps": 13.171976620880677,
+      "median_ms": 75.91874999343418,
+      "p95_ms": 105.21679498197041,
+      "median_track_ms": 22.71160000236705,
+      "median_render_ms": 40.650199982337654,
+      "states": {
+        "TRACK": 150
+      },
+      "total_detections": 2,
+      "warmup_frames": 34,
+      "full_detection_percent": 1.0869565217391304,
+      "measured_detection_percent": 0.0,
+      "recognition_reference_unchanged": true
+    }
+  ]
+}

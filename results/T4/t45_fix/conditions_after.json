@@ -1,0 +1,236 @@
+[
+  {
+    "size": 8,
+    "condition": "control",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.011285306885838509,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 8,
+    "condition": "occlude_left25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.190499946475029,
+    "frames_over5": 0,
+    "recall": 0.9666666666666667,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 8,
+    "condition": "occlude_center25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.04059454798698425,
+    "frames_over5": 0,
+    "recall": 0.9708333333333333,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 8,
+    "condition": "shadow_soft35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 1.5623666048049927,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 8,
+    "condition": "shadow_hard35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.8082823753356934,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 8,
+    "condition": "global_dim35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.6991897821426392,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "control",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.011119757778942585,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "occlude_left25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.19468417763710022,
+    "frames_over5": 0,
+    "recall": 0.976,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "occlude_center25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.15806347131729126,
+    "frames_over5": 0,
+    "recall": 0.9726666666666667,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "shadow_soft35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 1.5433586835861206,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "shadow_hard35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.4142929017543793,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 10,
+    "condition": "global_dim35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 1.455263376235962,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "control",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.01088870968669653,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "occlude_left25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.09453805536031723,
+    "frames_over5": 0,
+    "recall": 0.962109375,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "occlude_center25",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.012054054997861385,
+    "frames_over5": 0,
+    "recall": 0.9739583333333334,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "shadow_soft35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.039293598383665085,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "shadow_hard35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.17054243385791779,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  },
+  {
+    "size": 16,
+    "condition": "global_dim35",
+    "states": {
+      "TRACK": 80
+    },
+    "max_rmse_px": 0.03293279558420181,
+    "frames_over5": 0,
+    "recall": null,
+    "false_mask_fraction": 0.0,
+    "release_mask_fraction": 0.0,
+    "recognition_and_reference_unchanged": true
+  }
+]
