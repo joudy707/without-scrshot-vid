@@ -133,24 +133,40 @@ def shape_arabic_for_display(text):
     return " ".join(reversed(shaped_tokens)) + suffix
 
 
-def render_status_bar_unicode(frame, words, found, state, fps, overlay=None, extra_hint=""):
-    """Draw a semi-transparent bottom status bar supporting both English and Arabic words."""
-    h, w = frame.shape[:2]
-    font = _find_arabic_font(19)
-    font_small = _find_arabic_font(16)
+_BAR_CACHE = {"key": None, "bgr_u8": None, "bar_h": 0}
 
-    items = []
-    for i, word in enumerate(words):
+
+def render_status_bar_unicode(frame, words, found, state, fps, overlay=None, extra_hint=""):
+    """Draw a cached semi-transparent bottom status bar supporting English and Arabic words."""
+    h, w = frame.shape[:2]
+    items_key = []
+    for word in words:
         m = found.get(word)
         ok = bool(m)
         label = word + ("?" if ok and m.get("doubt") else "")
         if ok and overlay is not None and hasattr(overlay, "active_path_label"):
             label += overlay.active_path_label(word, found)
-        disp = shape_arabic_for_display(label)
-        items.append((disp, ok, word_color(i)))
+        items_key.append((label, ok))
 
-    # Measure widths
+    fps_int = int(round(fps))
+    cache_key = (w, tuple(items_key), str(state), fps_int, str(extra_hint))
+    if cache_key == _BAR_CACHE["key"] and _BAR_CACHE["bgr_u8"] is not None:
+        bar_h = _BAR_CACHE["bar_h"]
+        y_top = max(0, h - bar_h)
+        roi = frame[y_top:h, 0:w]
+        # Fast uint8 SIMD blend (cv2.addWeighted ~0.25 ms vs float32 numpy ~4.6 ms!)
+        cv2.addWeighted(roi, 0.22, _BAR_CACHE["bgr_u8"], 1.0, 0.0, dst=roi)
+        return
+
+    font = _find_arabic_font(19)
+    font_small = _find_arabic_font(16)
     font_state = _find_arabic_font(16)
+
+    items = [
+        (shape_arabic_for_display(label), ok, word_color(i))
+        for i, (label, ok) in enumerate(items_key)
+    ]
+
     dummy = Image.new("RGB", (10, 10))
     ddraw = ImageDraw.Draw(dummy)
     right_margin = 248
@@ -172,12 +188,8 @@ def render_status_bar_unicode(frame, words, found, state, fps, overlay=None, ext
     bar_h = 18 + row_h * max(len(lines), 2)
     y_top = max(0, h - bar_h)
 
-    # Darken background ROI (slightly higher opacity so paper footers don't bleed through)
-    roi = frame[y_top:h, 0:w].astype(np.float32)
-    frame[y_top:h, 0:w] = np.clip(roi * 0.22 + 18.0 * 0.78, 0, 255).astype(np.uint8)
-
-    # Convert only the bar ROI to PIL (fast!)
-    pil_bar = Image.fromarray(cv2.cvtColor(frame[y_top:h, 0:w], cv2.COLOR_BGR2RGB))
+    # Render crisp RGB bar ONCE (premultiplied by 0.78 opacity against dark bg)
+    pil_bar = Image.new("RGB", (w, bar_h), (15, 15, 15))
     draw = ImageDraw.Draw(pil_bar)
 
     for ln, line in enumerate(lines):
@@ -196,7 +208,13 @@ def render_status_bar_unicode(frame, words, found, state, fps, overlay=None, ext
 
     rx = max(w - right_margin + 10, 10)
     draw.text((rx, 10), str(state), font=font_state, fill=(255, 255, 0))
-    status_line2 = f"FPS {fps:.0f}" + (f"  {extra_hint}" if extra_hint else "")
+    status_line2 = f"FPS {fps_int}" + (f"  {extra_hint}" if extra_hint else "")
     draw.text((rx, 10 + row_h), status_line2, font=font_small, fill=(80, 255, 80))
 
-    frame[y_top:h, 0:w] = cv2.cvtColor(np.array(pil_bar), cv2.COLOR_RGB2BGR)
+    bgr_u8 = cv2.cvtColor(np.array(pil_bar, dtype=np.uint8), cv2.COLOR_RGB2BGR)
+    _BAR_CACHE["key"] = cache_key
+    _BAR_CACHE["bgr_u8"] = bgr_u8
+    _BAR_CACHE["bar_h"] = bar_h
+
+    roi = frame[y_top:h, 0:w]
+    cv2.addWeighted(roi, 0.22, bgr_u8, 1.0, 0.0, dst=roi)

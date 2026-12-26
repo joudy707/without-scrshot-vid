@@ -185,21 +185,38 @@ class FreePathOverlay:
 
         self.pm = np.clip(out_pm, 0, 255).astype(np.uint8)
         self.alpha = np.clip(out_a * 255.0, 0, 255).astype(np.uint8)
+        self._mask_key = None
+        self._cached_src = None
+
+    def _get_src_with_mask(self, free):
+        if free is None or free.all():
+            if self._mask_key != "ALL" or getattr(self, "_cached_src", None) is None:
+                self._mask_key = "ALL"
+                self._cached_src = np.dstack([self.pm, self.alpha])
+            return self._cached_src
+        mbytes = free.tobytes()
+        if mbytes == getattr(self, "_mask_key", None) and getattr(self, "_cached_src", None) is not None:
+            return self._cached_src
+        w, h = self.size
+        low_w = max(16, free.shape[1] * 2)
+        low_h = max(16, free.shape[0] * 2)
+        m_low = cv2.resize(free.astype(np.uint8) * 255, (low_w, low_h), interpolation=cv2.INTER_NEAREST)
+        m_low = cv2.erode(m_low, np.ones((3, 3), np.uint8))
+        m_low = cv2.GaussianBlur(m_low, (3, 3), 0.9)
+        mask = cv2.resize(m_low, (w, h), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+        self._mask_key = mbytes
+        self._cached_src = np.dstack([
+            (self.pm * mask[..., None]).astype(np.uint8),
+            (self.alpha * mask).astype(np.uint8),
+        ])
+        return self._cached_src
 
     def render(self, frame, quad, free=None):
         """Project cached polyline overlay onto `frame` using inverse homography."""
         if self.alpha is None or not self.alpha.any():
             return
         w, h = self.size
-        if free is not None:
-            mask = cv2.resize(free.astype(np.uint8) * 255, (w, h), interpolation=cv2.INTER_NEAREST)
-            mask = cv2.erode(mask, np.ones((15, 15), np.uint8))
-            mask = cv2.GaussianBlur(mask, (0, 0), self.cell_px * 0.12).astype(np.float32) / 255.0
-        else:
-            mask = np.ones((h, w), np.float32)
-
-        src = np.dstack([(self.pm * mask[..., None]).astype(np.uint8),
-                         (self.alpha * mask).astype(np.uint8)])
+        src = self._get_src_with_mask(free)
         rect = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
         M = cv2.getPerspectiveTransform(rect, np.float32(quad))
         x, y, bw, bh = cv2.boundingRect(np.int32(quad))
@@ -209,6 +226,10 @@ class FreePathOverlay:
             return
         shift = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.0]])
         out = cv2.warpPerspective(src, shift @ M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
-        a = out[..., 3:4].astype(np.float32) / 255.0
-        roi = frame[y0:y1, x0:x1].astype(np.float32)
-        frame[y0:y1, x0:x1] = np.clip(roi * (1.0 - a) + out[..., :3].astype(np.float32), 0, 255).astype(np.uint8)
+        a_u8 = out[..., 3]
+        nz = a_u8 > 1
+        if not nz.any():
+            return
+        roi = frame[y0:y1, x0:x1]
+        a = a_u8[nz, None].astype(np.float32) * (1.0 / 255.0)
+        roi[nz] = np.clip(roi[nz].astype(np.float32) * (1.0 - a) + out[nz, :3].astype(np.float32), 0, 255).astype(np.uint8)

@@ -1,0 +1,6 @@
+# Local runtime & diagnostic captures (excluded from GitHub)
+results/diag_*/
+results/snapshots/
+.venv/
+__pycache__/
+*.py[cod]

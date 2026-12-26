@@ -3,21 +3,21 @@
   "cell_px_baseline": 48,
   "arabic_seen": {
     "total": 280,
-    "top1_acc": 0.9821428571428571,
-    "top3_acc": 1.0,
+    "top1_acc": 0.9928571428571429,
+    "top3_acc": 0.9964285714285714,
     "empty_reject_rate": 0.0,
-    "dot_count_acc": 0.9,
-    "mean_cell_ms": 2.8808439285480096,
-    "median_cell_ms": 2.7917999996134313
+    "dot_count_acc": 0.9035714285714286,
+    "mean_cell_ms": 7.821027142842597,
+    "median_cell_ms": 6.982899999457004
   },
   "arabic_heldout": {
     "total": 168,
-    "top1_acc": 0.9107142857142857,
+    "top1_acc": 0.9226190476190477,
     "top3_acc": 0.9702380952380952,
     "empty_reject_rate": 0.0,
-    "dot_count_acc": 0.8809523809523809,
-    "mean_cell_ms": 3.041117261924834,
-    "median_cell_ms": 2.925150000010035
+    "dot_count_acc": 0.8869047619047619,
+    "mean_cell_ms": 7.988252380993712,
+    "median_cell_ms": 7.695450000028359
   },
   "english_seen": {
     "total": 156,
@@ -25,8 +25,8 @@
     "top3_acc": 1.0,
     "empty_reject_rate": 0.0,
     "dot_count_acc": null,
-    "mean_cell_ms": 1.6405096153635104,
-    "median_cell_ms": 1.5548000001217588
+    "mean_cell_ms": 2.1207474358923206,
+    "median_cell_ms": 1.8049000004793925
   },
   "english_heldout": {
     "total": 156,
@@ -34,21 +34,21 @@
     "top3_acc": 1.0,
     "empty_reject_rate": 0.0,
     "dot_count_acc": null,
-    "mean_cell_ms": 1.607258974381227,
-    "median_cell_ms": 1.533600000129809
+    "mean_cell_ms": 1.809085256401233,
+    "median_cell_ms": 1.5526999995927326
   },
   "estimated_grid_read_ms_10x10": {
-    "arabic": 304.1,
-    "english": 160.7
+    "arabic": 798.8,
+    "english": 180.9
   },
   "estimated_grid_read_ms_16x16": {
-    "arabic": 778.5,
-    "english": 411.5
+    "arabic": 2045.0,
+    "english": 463.1
   },
-  "min_reliable_cell_px_90pct_and_85dot": 36,
+  "min_reliable_cell_px_90pct_and_85dot": 42,
   "missing_dot_test": {
-    "overall_top1_without_dots": 0.067,
-    "overall_top3_without_dots": 0.5,
+    "overall_top1_without_dots": 0.119,
+    "overall_top3_without_dots": 0.746,
     "note": "Erasing dots severely degrades dotted-letter Top-1 accuracy as expected; dotless siblings absorb errors."
   }
 }

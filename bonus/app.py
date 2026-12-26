@@ -1,5 +1,14 @@
 """Independent CLI application for Bonus B1 (Arabic) and B2 (Free-Path).
 
+P09 fixes included:
+- StraightPathOverlay for B1 (independent straight capsules, no visual merging of shared
+  endpoints like 'نور', uncertain dashed styling, cached low-res occlusion mask).
+- Correct --mirror handling: recognition, tracking, and overlay projection ALWAYS run on
+  the unmirrored frame; horizontal mirroring is applied strictly for display AFTER overlay
+  projection and BEFORE readable HUD/status bar text.
+- On-demand diagnostic capture via keyboard shortcut `g` (or `--save-diag` in single-image
+  mode) saving raw frame, rectified grid, cells, body/dot segmentation, and voted matrix.
+
 Usage:
     python -B -m bonus --mode free-path --source 0 --words bonus/data/words_free_path.txt
     python -B -m bonus --mode arabic --source 0 --words bonus/data/words_ar.txt
@@ -13,7 +22,6 @@ import numpy as np
 
 from ar_wordsearch.app import draw_hud, load_words, put_text
 from ar_wordsearch.grid import detect_grid
-from ar_wordsearch.overlay import Overlay
 from ar_wordsearch.reader import LetterReader
 from ar_wordsearch.search import search_all
 from ar_wordsearch.timing import FPSCounter, StageTimer
@@ -21,8 +29,13 @@ from ar_wordsearch.video_source import VideoSource
 
 from .adapters import BonusPipeline
 from .arabic import ArabicLetterReader, load_arabic_words
+from .diagnostics import save_diagnostic_bundle
 from .free_path import search_free_path_all
-from .visualization import FreePathOverlay, render_status_bar_unicode
+from .visualization import (
+    FreePathOverlay,
+    StraightPathOverlay,
+    render_status_bar_unicode,
+)
 
 
 def _load_words_for_mode(mode, path):
@@ -37,12 +50,15 @@ def _make_reader_for_mode(mode):
     return LetterReader()
 
 
-def solve_single_image(frame, mode, words, save_out=None, cycle_n=0):
-    """Deterministic single-image solver (useful for file-based verification & demos).
+def _make_overlay_for_mode(mode, cell_px=None):
+    kw = {"cell_px": cell_px} if cell_px is not None else {}
+    if mode in ("free-path", "arabic-free-path"):
+        return FreePathOverlay(**kw)
+    return StraightPathOverlay(**kw)
 
-    Returns a dictionary containing grid metadata, rotation k, matrix, found words,
-    and optionally saves the annotated BGR image to `save_out`.
-    """
+
+def solve_single_image(frame, mode, words, save_out=None, cycle_n=0, mirror_display=False, save_diag_dir=None):
+    """Deterministic single-image solver (recognition ALWAYS runs on unmirrored `frame`)."""
     res = detect_grid(frame)
     if not res.found:
         return {"found_grid": False, "reason": res.reason}
@@ -54,7 +70,6 @@ def solve_single_image(frame, mode, words, save_out=None, cycle_n=0):
         warped_rot = np.ascontiguousarray(np.rot90(res.warped, k))
         cands = reader.read_grid(warped_rot, res.cell_px)
         if use_free_path:
-            rows, cols = len(cands), len(cands[0])
             nmap = res.neighbor_map() if k == 0 else None
             found, stats = search_free_path_all(
                 cands, words, neighbor_map=nmap, tolerant=True, return_meta=True
@@ -69,17 +84,20 @@ def solve_single_image(frame, mode, words, save_out=None, cycle_n=0):
             best = dict(key=key, k=k, cands=cands, found=found, stats=stats)
 
     shown = frame.copy()
-    ov = FreePathOverlay(cell_px=res.cell_px) if use_free_path else Overlay()
+    ov = _make_overlay_for_mode(mode, cell_px=res.cell_px)
     if use_free_path:
         for _ in range(cycle_n):
             ov.cycle_next(words, best["found"])
-        ov.build(best["found"], words, res.rows, res.cols, best["k"])
-        ov.render(shown, res.quad, free=None)
         hint = "n: cycle"
     else:
-        ov.build(best["found"], words, res.rows, res.cols, best["k"])
-        ov.render(shown, res.quad, free=np.ones((res.rows, res.cols), bool))
         hint = "B1 AR"
+
+    ov.build(best["found"], words, res.rows, res.cols, best["k"])
+    ov.render(shown, res.quad, free=None)
+
+    # Flip ONLY for display AFTER recognition & overlay projection!
+    if mirror_display:
+        shown = cv2.flip(shown, 1)
 
     render_status_bar_unicode(
         shown, words, best["found"],
@@ -91,6 +109,13 @@ def solve_single_image(frame, mode, words, save_out=None, cycle_n=0):
         cv2.imwrite(save_out, shown)
 
     matrix = [[o[0][0] if o else "." for o in row] for row in best["cands"]]
+    diag_path = None
+    if save_diag_dir:
+        diag_path = save_diagnostic_bundle(
+            save_diag_dir, mode, frame, res.warped, best["k"], reader, words,
+            best["found"], voted_matrix=matrix, voted_cands=best["cands"], cell_px=res.cell_px,
+        )
+
     return {
         "found_grid": True,
         "rows": res.rows,
@@ -101,6 +126,7 @@ def solve_single_image(frame, mode, words, save_out=None, cycle_n=0):
         "found": best["found"],
         "stats": best["stats"],
         "annotated_image": shown,
+        "diag_dir": diag_path,
     }
 
 
@@ -117,8 +143,12 @@ def main(argv=None):
     )
     ap.add_argument("--source", default="0", help="Camera index, video file, or image folder/file")
     ap.add_argument("--words", required=True, help="UTF-8 word list file (one word per line)")
-    ap.add_argument("--mirror", action="store_true", help="Flip frame horizontally (webcam)")
+    ap.add_argument("--mirror", action="store_true",
+                    help="Display mirrored selfie view (recognition ALWAYS runs on unmirrored frame)")
     ap.add_argument("--snap-dir", default=os.path.join("bonus", "results", "snapshots"))
+    ap.add_argument("--diag-dir", default=os.path.join("bonus", "results"))
+    ap.add_argument("--save-diag", action="store_true",
+                    help="Save diagnostic bundle (single-image mode)")
     ap.add_argument("--debug", action="store_true", help="Start with debug overlay enabled")
     ap.add_argument("--single-image", action="store_true",
                     help="Process --source as a single image file without opening a live loop")
@@ -138,9 +168,13 @@ def main(argv=None):
         frame = cv2.imread(args.source)
         if frame is None:
             raise SystemExit(f"Error: could not read image: {args.source}")
-        if args.mirror:
-            frame = cv2.flip(frame, 1)
-        out = solve_single_image(frame, args.mode, words, save_out=args.save_out, cycle_n=args.cycle)
+        out = solve_single_image(
+            frame, args.mode, words,
+            save_out=args.save_out,
+            cycle_n=args.cycle,
+            mirror_display=args.mirror,
+            save_diag_dir=args.diag_dir if args.save_diag else None,
+        )
         if not out["found_grid"]:
             print("NO GRID:", out["reason"])
             raise SystemExit(2)
@@ -159,6 +193,8 @@ def main(argv=None):
                 print(f"  MISS  {w}")
         if args.save_out:
             print(f"Saved annotated image -> {args.save_out}")
+        if out["diag_dir"]:
+            print(f"Saved diagnostic bundle -> {out['diag_dir']}")
         return
 
     use_free_path = args.mode in ("free-path", "arabic-free-path")
@@ -166,16 +202,18 @@ def main(argv=None):
     pipe = BonusPipeline(reader, words, use_free_path=use_free_path)
     src = VideoSource(args.source)
     timer, fps = StageTimer(), FPSCounter()
-    overlay = FreePathOverlay() if use_free_path else Overlay()
+    overlay = _make_overlay_for_mode(args.mode)
     debug = args.debug
     paused, frame, printed = False, None, None
     os.makedirs(args.snap_dir, exist_ok=True)
     win_title = f"AR Word Search [BONUS: {args.mode}]"
 
-    keys_msg = "Keys: q/ESC quit | space pause | s snapshot | r reset | d debug"
+    keys_msg = "Keys: q/ESC quit | space pause | s snapshot | g diag | r reset | d debug"
     if use_free_path:
         keys_msg += " | n cycle path"
     print(keys_msg)
+    if args.mirror:
+        print("Mirror mode: display flipped AFTER recognition & overlay projection.")
 
     try:
         while True:
@@ -184,8 +222,7 @@ def main(argv=None):
                     ok, frame = src.read()
                 if not ok:
                     break
-                if args.mirror:
-                    frame = cv2.flip(frame, 1)
+                # ALWAYS run detection, tracking, and recognition on the UNMIRRORED frame!
                 with timer.stage("pipeline"):
                     pipe.process(frame)
                 fps.tick()
@@ -199,11 +236,16 @@ def main(argv=None):
                     overlay.build(pipe.found, words, *pipe.size, pipe.k)
                     overlay.render(shown, pipe.draw_quad, free)
 
+            if debug and pipe.quad is not None:
+                color = (0, 255, 255) if pipe.tracker.misses else (0, 255, 0)
+                cv2.polylines(shown, [pipe.quad.astype(np.int32)], True, color, 2)
+
+            # Flip strictly for display AFTER overlay projection so text & letters stay uncorrupted
+            if args.mirror:
+                shown = cv2.flip(shown, 1)
+
             next_y = draw_hud(shown, fps.fps, timer, pipe.stage_ms, paused)
             if debug:
-                if pipe.quad is not None:
-                    color = (0, 255, 255) if pipe.tracker.misses else (0, 255, 0)
-                    cv2.polylines(shown, [pipe.quad.astype(np.int32)], True, color, 2)
                 put_text(shown, f"MODE: {args.mode} | STATE: {pipe.status()}", (10, next_y), scale=0.7)
                 if free is not None:
                     info = f"match {pipe.align:.2f}  hidden {pipe.hidden_cells}  misses {pipe.tracker.misses}"
@@ -212,7 +254,7 @@ def main(argv=None):
                         info += f"  search {st.elapsed_ms:.1f}ms ({st.mode})"
                     put_text(shown, info, (10, next_y + 22), scale=0.55)
 
-            hint = "n: cycle" if use_free_path else "B1 AR"
+            hint = "n: cycle | g: diag" if use_free_path else "g: diag"
             render_status_bar_unicode(
                 shown, words, pipe.found, pipe.status(), fps.fps,
                 overlay=overlay if use_free_path else None, extra_hint=hint,
@@ -256,6 +298,15 @@ def main(argv=None):
                 path = os.path.join(args.snap_dir, f"bonus_{args.mode}_{int(time.time() * 1000)}.png")
                 cv2.imwrite(path, frame)
                 print("Saved", path)
+            elif key == ord("g") and frame is not None:
+                d_path = save_diagnostic_bundle(
+                    args.diag_dir, args.mode, frame, pipe.ref_warp, pipe.k,
+                    reader, words, pipe.found,
+                    voted_matrix=pipe.matrix,
+                    voted_cands=pipe.final_cands,
+                    stage_ms={**timer.ms, **pipe.stage_ms},
+                )
+                print("Saved diagnostic bundle ->", d_path)
     finally:
         print(f"Median FPS: {fps.median_fps:.1f} (target: >= 15)")
         src.release()
