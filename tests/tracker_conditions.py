@@ -1,5 +1,5 @@
 """Diagnostic only: synthetic 25% cell occlusion and changing lighting, no camera claims.
-Run python tests/t45_conditions.py. Results get a new timestamp under results/T4.
+Run python tests/tracker_conditions.py (formerly t45_conditions.py). Results are written to results/T4/tracker_conditions.{json,csv}.
 """
 import csv
 import json
@@ -17,7 +17,7 @@ from ar_wordsearch.grid import detect_grid
 from ar_wordsearch.reader import LetterReader
 from ar_wordsearch.tracker import Tracker
 from ar_wordsearch import pipeline as pl
-from t44_tracker_compare import Original
+from tracker_compare import Original
 from experiments.t4_limits import corner_errors
 
 
@@ -27,8 +27,8 @@ def occluded_cells(n, condition):
     start = (n-n//2)//2
     return [(r,c) for r in range(start,start+n//2) for c in range(start,start+n//2)]
 
-PAPERS = {8: ('1798052388680', 'words_8.txt'),
-          10: ('1798050037411', 'words.txt'), 16: ('1798052645810', 'words_16.txt')}
+PAPERS = {8: ('1798052388680', 'data/words/words_8.txt'),
+          10: ('1798050037411', 'data/words/words_10.txt'), 16: ('1798052645810', 'data/words/words_16.txt')}
 CONDITIONS = ('control', 'occlude_left25', 'occlude_center25',
               'shadow_soft35', 'shadow_hard35', 'global_dim35')
 
@@ -78,10 +78,10 @@ def frames(im, grid, condition):
 
 def main():
     cv2.setNumThreads(1)  # reproducible diagnostic scheduling; production is unaffected
-    out=os.path.join(ROOT,'results','T4','t45_conditions_'+datetime.now().strftime('%Y%m%d_%H%M%S'))
+    out=os.path.join(ROOT,'results','T4','tracker_conditions')
     rows=[]
     for size,(snapshot,wordfile) in PAPERS.items():
-        im=cv2.imread(os.path.join(ROOT,'snapshots','snap_'+snapshot+'.png'))
+        im=cv2.imread(os.path.join(ROOT,'data','photos','snap_'+snapshot+'.png'))
         grid=detect_grid(im)
         assert grid.found and grid.rows == size and grid.cols == size
         words=[s.strip() for s in open(os.path.join(ROOT,wordfile)) if s.strip()]

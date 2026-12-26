@@ -1,6 +1,6 @@
 """Show the 5 least certain cells with their top 3 candidates (T3).
 Orange frame = read wrongly.
-Usage: python experiments/t3_lowconf.py results/t2_warp_NAME.png experiments/Truth/truth_X.txt"""
+Usage: python experiments/t3_lowconf.py results/t2_warp_NAME.png data/truth/truth_X.txt"""
 import os
 import sys
 

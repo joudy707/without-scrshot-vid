@@ -28,9 +28,9 @@ RESULTS = os.path.join(ROOT, "results")
 WARPS = os.path.join(ROOT, "results", "T2")
 
 PAPERS = {
-    "truth.txt": ("words.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
-    "truth_8.txt": ("words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
-    "truth_16.txt": ("words_16.txt", ["1798052556981", "1798052645810"]),
+    "truth.txt": ("data/words/words_10.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
+    "truth_8.txt": ("data/words/words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
+    "truth_16.txt": ("data/words/words_16.txt", ["1798052556981", "1798052645810"]),
 }
 
 
@@ -42,12 +42,12 @@ def paper_for(path):
     name = os.path.basename(path)
     for truth_file, (words_file, ids) in PAPERS.items():
         if any(i in name for i in ids):
-            truth = open(os.path.join(ROOT, "experiments", "Truth", truth_file),
+            truth = open(os.path.join(ROOT, "data", "truth", truth_file),
                          encoding="utf-8").read().split()
             return truth, read_words(os.path.join(ROOT, words_file))
-    truth = open(os.path.join(ROOT, "experiments", "Truth", "truth.txt"),
+    truth = open(os.path.join(ROOT, "data", "truth", "truth.txt"),
                  encoding="utf-8").read().split()
-    return truth, read_words(os.path.join(ROOT, "words.txt"))
+    return truth, read_words(os.path.join(ROOT, "data", "words", "words_10.txt"))
 
 
 def main():

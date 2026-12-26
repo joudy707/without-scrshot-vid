@@ -1,6 +1,6 @@
 """Reproducible Bonus B1 evaluation: Arabic vs English under comparable synthetic conditions.
 
-Outputs under `bonus/results/`:
+Outputs under `results/bonus/`:
     b1_eval_summary.json
     b1_arabic_confusion_heldout.csv
     b1_arabic_confusion_seen.csv
@@ -43,7 +43,7 @@ from bonus.arabic.make_templates import (
 from bonus.arabic.segmentation import extract_body_and_dots
 
 FONTS_DIR = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
-OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "results")
+OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "results", "bonus")
 
 # Held-out English fonts NOT used in core ar_wordsearch/templates.npz (which uses arial/calibri/times)
 EN_SEEN_FONTS = ["arial.ttf", "arialbd.ttf", "calibri.ttf", "calibrib.ttf", "times.ttf", "timesbd.ttf"]

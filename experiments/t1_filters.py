@@ -1,5 +1,5 @@
 """T1 experiments: filters vs noise (PSNR + time), Otsu vs Adaptive, motion blur.
-Run: python experiments/t1_filters.py snapshots/snap_xxx.png
+Run: python experiments/t1_filters.py data/photos/snap_xxx.png
 Outputs go to results/ (CSV + images)."""
 import csv
 import os

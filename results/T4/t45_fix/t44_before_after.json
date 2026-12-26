@@ -5,7 +5,7 @@
     "policy": "before",
     "last_step": 38,
     "last_returned": false,
-    "max_rmse": 0.03586171939969063,
+    "max_rmse": 0.03545880690217018,
     "largest_acceptable_step": 37,
     "inside_rejections": 0
   },
@@ -15,7 +15,7 @@
     "policy": "after",
     "last_step": 44,
     "last_returned": false,
-    "max_rmse": 0.13409702479839325,
+    "max_rmse": 0.1349634975194931,
     "largest_acceptable_step": 43,
     "inside_rejections": 0
   },
@@ -25,7 +25,7 @@
     "policy": "before",
     "last_step": 66,
     "last_returned": false,
-    "max_rmse": 0.0013365165796130896,
+    "max_rmse": 0.001394343562424183,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -35,7 +35,7 @@
     "policy": "after",
     "last_step": 77,
     "last_returned": false,
-    "max_rmse": 0.04651140049099922,
+    "max_rmse": 0.04509015381336212,
     "largest_acceptable_step": 76,
     "inside_rejections": 0
   },
@@ -45,7 +45,7 @@
     "policy": "before",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.064507395029068,
+    "max_rmse": 0.06451448798179626,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -55,7 +55,7 @@
     "policy": "after",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.064507395029068,
+    "max_rmse": 0.06451448798179626,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -65,7 +65,7 @@
     "policy": "before",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.02179701440036297,
+    "max_rmse": 0.02176751382648945,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -75,7 +75,7 @@
     "policy": "after",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.02179701440036297,
+    "max_rmse": 0.02176751382648945,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -85,7 +85,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.033746592700481415,
+    "max_rmse": 0.03372902423143387,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -95,7 +95,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.033746592700481415,
+    "max_rmse": 0.03372902423143387,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -105,7 +105,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.024960694834589958,
+    "max_rmse": 0.024868657812476158,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -115,7 +115,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.024960694834589958,
+    "max_rmse": 0.024868657812476158,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -125,7 +125,7 @@
     "policy": "before",
     "last_step": 45,
     "last_returned": false,
-    "max_rmse": 0.377375066280365,
+    "max_rmse": 0.37756291031837463,
     "largest_acceptable_step": 44,
     "inside_rejections": 0
   },
@@ -135,7 +135,7 @@
     "policy": "after",
     "last_step": 45,
     "last_returned": false,
-    "max_rmse": 0.377375066280365,
+    "max_rmse": 0.37756291031837463,
     "largest_acceptable_step": 44,
     "inside_rejections": 0
   },
@@ -145,7 +145,7 @@
     "policy": "before",
     "last_step": 132,
     "last_returned": false,
-    "max_rmse": 0.0004760277515742928,
+    "max_rmse": 0.0005065366276539862,
     "largest_acceptable_step": 131,
     "inside_rejections": 0
   },
@@ -155,7 +155,7 @@
     "policy": "after",
     "last_step": 134,
     "last_returned": false,
-    "max_rmse": 0.07517950981855392,
+    "max_rmse": 0.07517707347869873,
     "largest_acceptable_step": 133,
     "inside_rejections": 0
   },
@@ -165,7 +165,7 @@
     "policy": "before",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.038384173065423965,
+    "max_rmse": 0.03836585208773613,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -175,7 +175,7 @@
     "policy": "after",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.038384173065423965,
+    "max_rmse": 0.03836585208773613,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -185,7 +185,7 @@
     "policy": "before",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.0167673509567976,
+    "max_rmse": 0.016822343692183495,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -195,7 +195,7 @@
     "policy": "after",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.0167673509567976,
+    "max_rmse": 0.016822343692183495,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -205,7 +205,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.012177462689578533,
+    "max_rmse": 0.012218884192407131,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -215,7 +215,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.012177462689578533,
+    "max_rmse": 0.012218884192407131,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -225,7 +225,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.007391906809061766,
+    "max_rmse": 0.007393686566501856,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -235,7 +235,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.007391906809061766,
+    "max_rmse": 0.007393686566501856,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -245,7 +245,7 @@
     "policy": "before",
     "last_step": 39,
     "last_returned": false,
-    "max_rmse": 0.02298828214406967,
+    "max_rmse": 0.023057971149683,
     "largest_acceptable_step": 38,
     "inside_rejections": 0
   },
@@ -255,7 +255,7 @@
     "policy": "after",
     "last_step": 41,
     "last_returned": false,
-    "max_rmse": 0.07275097072124481,
+    "max_rmse": 0.07267995923757553,
     "largest_acceptable_step": 40,
     "inside_rejections": 0
   },
@@ -265,7 +265,7 @@
     "policy": "before",
     "last_step": 96,
     "last_returned": false,
-    "max_rmse": 0.020936349406838417,
+    "max_rmse": 0.02898312360048294,
     "largest_acceptable_step": 95,
     "inside_rejections": 0
   },
@@ -275,7 +275,7 @@
     "policy": "after",
     "last_step": 96,
     "last_returned": false,
-    "max_rmse": 0.020936349406838417,
+    "max_rmse": 0.02898312360048294,
     "largest_acceptable_step": 95,
     "inside_rejections": 0
   },
@@ -285,7 +285,7 @@
     "policy": "before",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.0440819151699543,
+    "max_rmse": 0.04402834549546242,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -295,7 +295,7 @@
     "policy": "after",
     "last_step": 65,
     "last_returned": true,
-    "max_rmse": 0.0440819151699543,
+    "max_rmse": 0.04402834549546242,
     "largest_acceptable_step": 65,
     "inside_rejections": 0
   },
@@ -305,7 +305,7 @@
     "policy": "before",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.017521915957331657,
+    "max_rmse": 0.0173606276512146,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -315,7 +315,7 @@
     "policy": "after",
     "last_step": 179,
     "last_returned": true,
-    "max_rmse": 0.017521915957331657,
+    "max_rmse": 0.0173606276512146,
     "largest_acceptable_step": 179,
     "inside_rejections": 0
   },
@@ -325,7 +325,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.023796696215867996,
+    "max_rmse": 0.02382146567106247,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -335,7 +335,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.023796696215867996,
+    "max_rmse": 0.02382146567106247,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -345,7 +345,7 @@
     "policy": "before",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.01443488895893097,
+    "max_rmse": 0.014456274919211864,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   },
@@ -355,7 +355,7 @@
     "policy": "after",
     "last_step": 30,
     "last_returned": true,
-    "max_rmse": 0.01443488895893097,
+    "max_rmse": 0.014456274919211864,
     "largest_acceptable_step": 30,
     "inside_rejections": 0
   }

@@ -1,5 +1,5 @@
 """Before/after T4.4 regression and 1280x720 processing benchmark for T4.5.
-Baseline source is frozen as a test artifact under results/T4/t45_fix.
+Baseline source is frozen as a test fixture under tests/fixtures/.
 """
 import copy
 import csv
@@ -24,15 +24,16 @@ from ar_wordsearch.reader import LetterReader
 from ar_wordsearch.overlay import Overlay, status_bar
 from ar_wordsearch.app import put_text, draw_hud
 from ar_wordsearch.timing import StageTimer
-from t45_conditions import disturbance, PAPERS, CONDITIONS, frames, occluded_cells
-import t44_tracker_compare as comparison
+from tracker_conditions import disturbance, PAPERS, CONDITIONS, frames, occluded_cells
+import tracker_compare as comparison
 
 OUT = ROOT / 'results' / 'T4' / 't45_fix'
+FIXTURES = ROOT / 'tests' / 'fixtures'
 
 
 def load_baseline(stem):
     name = 'ar_wordsearch._t45_baseline_' + stem
-    spec = importlib.util.spec_from_file_location(name, OUT / ('baseline_' + stem + '.py'))
+    spec = importlib.util.spec_from_file_location(name, FIXTURES / ('baseline_' + stem + '.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -48,7 +49,7 @@ def regression():
     comparison.POLICIES = {'before': before, 'after': Tracker}
     rows = []
     for size, snap in comparison.PAPERS.items():
-        im = cv2.imread(str(ROOT / 'snapshots' / ('snap_' + snap + '.png')))
+        im = cv2.imread(str(ROOT / 'data' / 'photos' / ('snap_' + snap + '.png')))
         b = detect_grid(im)
         h, w = im.shape[:2]
         center = b.quad.mean(axis=0)
@@ -94,14 +95,14 @@ def regression():
 def benchmark():
     baseline = load_baseline('pipeline')
     baseline.Tracker = load_baseline('tracker').Tracker
-    im = cv2.imread(str(ROOT/'snapshots'/'snap_1798050037411.png'))
+    im = cv2.imread(str(ROOT/'data'/'photos'/'snap_1798050037411.png'))
     h,w=im.shape[:2]
     frame=np.full((720,1280,3),120,np.uint8)
     frame[:h,(1280-w)//2:(1280-w)//2+w]=im
     grid=detect_grid(frame)
-    words=[s.strip() for s in open(ROOT/'words.txt') if s.strip()]
+    words=[s.strip() for s in open(ROOT/'data'/'words'/'words_10.txt') if s.strip()]
     after_only = '--after-only' in sys.argv
-    result = ([r for r in json.load(open(OUT/'stage2_fullres_benchmark_720p.json'))['rows']
+    result = ([r for r in json.load(open(ROOT/'results'/'archive'/'t45_fix'/'stage2_fullres_benchmark_720p.json'))['rows']
                if r['policy']=='before'] if after_only else [])
     policies = [('after',Pipeline)] if after_only else [('before',baseline.Pipeline),('after',Pipeline)]
     for policy,cls in policies:
@@ -150,7 +151,7 @@ def benchmark():
 def conditions():
     summary, trace = [], []
     for n,(snap,wf) in PAPERS.items():
-        im=cv2.imread(str(ROOT/'snapshots'/('snap_'+snap+'.png')))
+        im=cv2.imread(str(ROOT/'data'/'photos'/('snap_'+snap+'.png')))
         grid=detect_grid(im)
         words=[s.strip() for s in open(ROOT/wf) if s.strip()]
         for condition in CONDITIONS:
@@ -192,10 +193,10 @@ def conditions():
 def paired_benchmark():
     """Alternate before/after order per frame to control CPU load/temperature drift."""
     baseline=load_baseline('pipeline');baseline.Tracker=load_baseline('tracker').Tracker
-    im=cv2.imread(str(ROOT/'snapshots'/'snap_1798050037411.png'))
+    im=cv2.imread(str(ROOT/'data'/'photos'/'snap_1798050037411.png'))
     frame=np.full((720,1280,3),120,np.uint8);h,w=im.shape[:2]
     frame[:h,(1280-w)//2:(1280-w)//2+w]=im
-    grid=detect_grid(frame);words=[s.strip() for s in open(ROOT/'words.txt') if s.strip()]
+    grid=detect_grid(frame);words=[s.strip() for s in open(ROOT/'data'/'words'/'words_10.txt') if s.strip()]
     result=[]
     for condition in ('control','shadow_soft35','shadow_hard35','occlude_center25'):
         contexts={}
@@ -257,13 +258,13 @@ def previous_experiments():
             truth='truth.txt' if n==10 else 'truth_'+str(n)+'.txt'
             os.chdir(folder)
             t1.main(str(ROOT/'results'/'T2'/('t2_warp_snap_'+snap+'.png')),
-                    str(ROOT/'experiments'/'Truth'/truth))
+                    str(ROOT/'data'/'truth'/truth))
     finally:os.chdir(original_cwd)
     # Exercise the unchanged T5 script with a deterministic synthetic frame source.
     from ar_wordsearch import video_source, pipeline
     original_source,original_pipeline=video_source.VideoSource,pipeline.Pipeline
     baseline=load_baseline('pipeline');baseline.Tracker=load_baseline('tracker').Tracker
-    im=cv2.imread(str(ROOT/'snapshots'/'snap_1798050037411.png'))
+    im=cv2.imread(str(ROOT/'data'/'photos'/'snap_1798050037411.png'))
     h,w=im.shape[:2]
     class SyntheticSource:
         def __init__(self,*args):self.step=0
@@ -280,7 +281,7 @@ def previous_experiments():
             pipeline.Pipeline=cls
             argv=sys.argv
             try:
-                sys.argv=[str(ROOT/'experiments'/'t5_reproj.py'),'synthetic',str(ROOT/'words.txt')]
+                sys.argv=[str(ROOT/'experiments'/'t5_reproj.py'),'synthetic',str(ROOT/'data'/'words'/'words_10.txt')]
                 runpy.run_path(str(ROOT/'experiments'/'t5_reproj.py'),run_name='__main__')
             finally:sys.argv=argv
     finally:

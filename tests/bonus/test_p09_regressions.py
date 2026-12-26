@@ -26,6 +26,13 @@ from bonus.visualization.straight_path_overlay import StraightPathOverlay
 
 FONTS_DIR = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
 
+_LINUX_ARABIC_FONT = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"
+if not os.path.isdir(FONTS_DIR) and os.path.isfile(_LINUX_ARABIC_FONT):
+    FONTS_DIR = os.path.dirname(_LINUX_ARABIC_FONT)
+    _TAHOMA_ALIAS = os.path.basename(_LINUX_ARABIC_FONT)
+else:
+    _TAHOMA_ALIAS = "tahoma.ttf"
+
 
 class TestP09Regressions(unittest.TestCase):
     def test_p09_3_straight_overlay_independent_occurrences_and_occlusion(self):
@@ -118,7 +125,7 @@ class TestP09Regressions(unittest.TestCase):
         self.assertEqual(pipe.state, "SEARCH")  # reset after 2 consecutive disagreements!
 
     def test_p09_2_faint_dot_recovery_under_bloom(self):
-        fpath = os.path.join(FONTS_DIR, "tahoma.ttf")
+        fpath = os.path.join(FONTS_DIR, _TAHOMA_ALIAS)
         reader = ArabicLetterReader()
         for ch in ("ب", "ت", "ق", "ي", "ج"):
             img = render_arabic_glyph(ch, fpath, canvas=160, font_size=92)

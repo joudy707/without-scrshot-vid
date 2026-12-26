@@ -20,9 +20,9 @@ WARPS = os.path.join(ROOT, "results", "T2")
 
 # snapshot ids -> word list that belongs to that paper size
 PAPER_WORDS = {
-    "truth.txt": ("words.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
-    "truth_8.txt": ("words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
-    "truth_16.txt": ("words_16.txt", ["1798052556981", "1798052645810"]),
+    "truth.txt": ("data/words/words_10.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
+    "truth_8.txt": ("data/words/words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
+    "truth_16.txt": ("data/words/words_16.txt", ["1798052556981", "1798052645810"]),
 }
 FIELDS = ["image", "rotation_deg", "exact_words", "doubt_words", "total_found",
           "mean_confidence", "chosen"]
@@ -38,7 +38,7 @@ def words_for(warp_path, override=None):
     for words_file, ids in PAPER_WORDS.values():
         if any(i in os.path.basename(warp_path) for i in ids):
             return read_words(os.path.join(ROOT, words_file))
-    return read_words(os.path.join(ROOT, "words.txt"))
+    return read_words(os.path.join(ROOT, "data", "words", "words_10.txt"))
 
 
 def evaluate_rotations(name, warped, words, reader):

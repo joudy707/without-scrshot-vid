@@ -109,9 +109,9 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ```powershell
 # Unit & regression tests (25/25 pass)
-& $PY -B bonus\tests\test_free_path.py
-& $PY -B bonus\tests\test_arabic.py
-& $PY -B bonus\tests\test_p09_regressions.py
+& $PY -B tests\bonus\test_free_path.py
+& $PY -B tests\bonus\test_arabic.py
+& $PY -B tests\bonus\test_p09_regressions.py
 
 # B2 16x16 x 10 words benchmark
 & $PY -B bonus\experiments\bench_free_path.py
@@ -129,11 +129,11 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ## Measured Results Summary
 
-- **B2 Search Latency (16×16, 10 words, `bonus/results/b2_benchmark.{csv,json}`):**
+- **B2 Search Latency (16×16, 10 words, `results/bonus/b2_benchmark.{csv,json}`):**
   - Typical exhaustive: **0.726 ms** median (16 paths, 169 nodes, well under the 66.7 ms 15-FPS budget).
   - Bent + extra copies exhaustive: **1.187 ms** median (85 paths, 414 nodes).
   - All-`A` stress (explicit bounded mode): **24.888 ms** median (`truncated=True`).
-- **B1 Synthetic Evaluation (48 px cell, `bonus/results/b1_*`):**
+- **B1 Synthetic Evaluation (48 px cell, `results/bonus/b1_*`):**
   - Arabic **Seen** (10 fonts): Top-1 **99.3%**, Top-3 **99.6%**, Dot Acc **90.4%**.
   - Arabic **Held-Out** (6 unseen fonts): Top-1 **92.3%**, Top-3 **97.0%**, Dot Acc **88.7%**.
   - English **Held-Out** (6 unseen fonts): Top-1 **95.5%**, Top-3 **100.0%**.
@@ -157,7 +157,12 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ## Additional Documentation
 
-- `bonus/PROJECT_UNDERSTANDING.md` — architecture & core integration contracts
-- `bonus/TECHNICAL_EXPLANATION_AR.md` — detailed Arabic technical guide + discussion Q&A
-- `bonus/AI_LOG.md` — documented AI assistance, accepted & rejected decisions
-- `bonus/FINAL_DELIVERY_REPORT.md` — structured delivery checklist & evidence summary
+- `docs/bonus/PROJECT_UNDERSTANDING.md` — architecture & core integration contracts
+- `docs/bonus/TECHNICAL_EXPLANATION_AR.md` — detailed Arabic technical guide + discussion Q&A
+- `AI_LOG.md` (project root) — documented AI assistance, accepted & rejected decisions
+- `docs/bonus/FINAL_DELIVERY_REPORT.md` — structured delivery checklist & evidence summary
+
+> **Post-restructure layout:** the bonus package code, `data/`, `demos/`, and
+> `templates/` remain in `bonus/`; its tests live in `tests/bonus/`, its results in
+> `results/bonus/`, and its reports in `docs/bonus/` (see root `README.md` /
+> `README_AR.md`, which now cover the bonus in full).

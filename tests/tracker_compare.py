@@ -1,6 +1,6 @@
 """Compare three tracker policies on identical synthetic sequences; writes new results.
 
-Run: python tests/t44_tracker_compare.py
+Run: python tests/tracker_compare.py (formerly t44_tracker_compare.py)
 Ground truth is used only here. Legacy classes reproduce the pre-change acceptance/fit rules.
 """
 import csv
@@ -94,11 +94,10 @@ def run_sequence(name, im, quad, transforms, policy, size):
 
 
 def main():
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = os.path.join(ROOT, "results", "T4", "tracker_compare_" + stamp)
+    out = os.path.join(ROOT, "results", "T4", "tracker_compare")
     rows = []
     for size, snap in PAPERS.items():
-        im = cv2.imread(os.path.join(ROOT, "snapshots", "snap_" + snap + ".png"))
+        im = cv2.imread(os.path.join(ROOT, "data", "photos", "snap_" + snap + ".png"))
         b = detect_grid(im)
         assert b.found and b.rows == size and b.cols == size
         h, w = im.shape[:2]
@@ -152,8 +151,8 @@ def main():
     # Count every detection call through the production pipeline for each policy.
     from ar_wordsearch import pipeline as pl
     real_tracker, real_detect = pl.Tracker, pl.detect_grid
-    fixed = cv2.imread(os.path.join(ROOT, "snapshots", "snap_1798050037411.png"))
-    words = [s.strip() for s in open(os.path.join(ROOT, "words.txt")) if s.strip()]
+    fixed = cv2.imread(os.path.join(ROOT, "data", "photos", "snap_1798050037411.png"))
+    words = [s.strip() for s in open(os.path.join(ROOT, "data", "words", "words_10.txt")) if s.strip()]
     static = {}
     for policy, cls in POLICIES.items():
         count = [0]

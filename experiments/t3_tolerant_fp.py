@@ -41,9 +41,9 @@ WARPS = os.path.join(ROOT, "results", "T2")
 ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 PAPER_WORDS = {
-    "truth.txt": ("words.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
-    "truth_8.txt": ("words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
-    "truth_16.txt": ("words_16.txt", ["1798052556981", "1798052645810"]),
+    "truth.txt": ("data/words/words_10.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
+    "truth_8.txt": ("data/words/words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
+    "truth_16.txt": ("data/words/words_16.txt", ["1798052556981", "1798052645810"]),
 }
 
 
@@ -56,18 +56,18 @@ def paper_for(warp_path):
     for truth_file, (words_file, ids) in PAPER_WORDS.items():
         if any(i in name for i in ids):
             return words_file, read_words(os.path.join(ROOT, words_file))
-    return "words.txt", read_words(os.path.join(ROOT, "words.txt"))
+    return "data/words/words_10.txt", read_words(os.path.join(ROOT, "data", "words", "words_10.txt"))
 
 
 def absent_words(present):
-    """Words from words2/words3 + seeded random 3-7 letter words, not in present."""
+    """Words from absent_1/absent_2 + seeded random 3-7 letter words, not in present."""
     known = set(present)
-    for fname in ("words.txt", "words2.txt", "words3.txt", "words_8.txt", "words_16.txt"):
+    for fname in ("data/words/words_10.txt", "data/words/absent_1.txt", "data/words/absent_2.txt", "data/words/words_8.txt", "data/words/words_16.txt"):
         path = os.path.join(ROOT, fname)
         if os.path.isfile(path):
             known.update(read_words(path))
     out = []
-    for fname in ("words2.txt", "words3.txt"):
+    for fname in ("data/words/absent_1.txt", "data/words/absent_2.txt"):
         path = os.path.join(ROOT, fname)
         if os.path.isfile(path):
             for w in read_words(path):

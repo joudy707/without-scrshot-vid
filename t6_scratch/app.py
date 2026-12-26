@@ -69,7 +69,7 @@ def json_found(found):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="0", help="camera index, video file, or image folder")
-    ap.add_argument("--words", default="words.txt")
+    ap.add_argument("--words", default="data/words/words_10.txt")
     ap.add_argument("--mirror", action="store_true")
     ap.add_argument("--snap-dir", default="snapshots")
     args = ap.parse_args()
@@ -83,7 +83,7 @@ def main():
     paused, debug, frame, state = False, False, None, "SEARCH"
     detect_ms = read_ms = 0.0
     os.makedirs(args.snap_dir, exist_ok=True)
-    os.makedirs("results", exist_ok=True)
+    os.makedirs("results/t6", exist_ok=True)
 
     print("T6 app. Keys: q/ESC quit | space pause | s snapshot | r reset | d debug")
     while True:
@@ -117,7 +117,7 @@ def main():
                     for w, m in found.items():
                         note = " (with doubt)" if m and m["doubt"] else ""
                         print(f"  {w}: " + (f"start={m['start']} dir={m['dir']}{note}" if m else "not found"))
-                    with open("results/t6_live.json", "w", encoding="utf-8") as fh:
+                    with open("results/t6/t6_live.json", "w", encoding="utf-8") as fh:
                         json.dump({"rows": res.rows, "cols": res.cols, "cell_px": CELL,
                                    "matrix": matrix, "found": json_found(found),
                                    "read_ms": round(read_ms, 1)},

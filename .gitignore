@@ -7,8 +7,11 @@ env/
 __pycache__/
 *.py[cod]
 
+# Runtime snapshots saved by the apps (curated input photos live in data/photos/)
+snapshots/*
+!snapshots/.gitkeep
+
 # Video files — do not upload
-*.mp4
 *.avi
 *.mov
 *.mkv

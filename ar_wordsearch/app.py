@@ -1,4 +1,4 @@
-"""Main loop (T1). Run: python -m ar_wordsearch --source 0 --words words.txt"""
+"""Main loop (T1). Run: python -m ar_wordsearch --source 0 --words data/words/words_10.txt"""
 import argparse
 import os
 import time

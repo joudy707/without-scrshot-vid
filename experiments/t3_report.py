@@ -48,7 +48,7 @@ def load():
         return [] if not grid.found else [(os.path.basename(sys.argv[1]), grid.warped, truth)]
     data = []
     for truth_file, ids in PAPERS.items():
-        truth_path = os.path.join(ROOT, "experiments", "Truth", truth_file)
+        truth_path = os.path.join(ROOT, "data", "truth", truth_file)
         if not os.path.isfile(truth_path):
             print("missing truth file:", truth_path)
             continue

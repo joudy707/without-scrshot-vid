@@ -5,7 +5,7 @@ The PDF (T2 - Rejection) asks for "no grid" on frames that do not contain a grid
 
 Usage (from the project root):
   python experiments/t2_rejection.py
-      Run the real rejection photos in snapshots/ (files named rej*) + 3 positive
+      Run the real rejection photos in data/photos/ (files named rej*) + 3 positive
       control snapshots (real word-search photos that must still be detected).
   python experiments/t2_rejection.py my_photo.jpg [more images or folders ...]
       Also run your own images. Every image passed here is expected to be
@@ -20,7 +20,7 @@ Outputs (in results/T2/):
   t2_rejection_results.csv        one row per image: expected vs actual result
   t2_rejection_<name>.png         overlay drawn by grid.draw_overlay for each image
 
-Real rejection photos live in snapshots/ (rej1.png, rej2.png, ...). Synthetic
+Real rejection photos live in data/photos/ (rej1.png, rej2.png, ...). Synthetic
 samples, only if --synthetic is used, are written to experiments/rejection_cases/.
 Exit code: 0 if every image behaves as expected, 1 otherwise.
 """
@@ -197,9 +197,9 @@ def expand_paths(items):
 
 
 def real_rejection_photos():
-    """Real camera photos of no-grid scenes in snapshots/ (files named rej*)."""
+    """Real camera photos of no-grid scenes in data/photos/ (files named rej*)."""
     exts = (".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp")
-    snap_dir = os.path.join(ROOT, "snapshots")
+    snap_dir = os.path.join(ROOT, "data", "photos")
     if not os.path.isdir(snap_dir):
         return []
     return [os.path.join(snap_dir, n) for n in sorted(os.listdir(snap_dir))
@@ -211,7 +211,7 @@ def collect_cases(args):
     cases = []
     if not args.no_real:
         for path in real_rejection_photos():
-            cases.append((path, "negative: snapshots/rej*", False, None))
+            cases.append((path, "negative: data/photos/rej*", False, None))
     if args.synthetic:
         for path, category in build_negative_samples():
             cases.append((path, category, False, None))
@@ -219,7 +219,7 @@ def collect_cases(args):
         cases.append((path, "negative: user image", False, None))
     if not args.no_controls:
         for snap_id, expected_rows in CONTROLS:
-            path = os.path.join(ROOT, "snapshots", snap_id + ".png")
+            path = os.path.join(ROOT, "data", "photos", snap_id + ".png")
             if os.path.isfile(path):
                 cases.append((path, "positive control", True, expected_rows))
             else:
@@ -298,14 +298,14 @@ def main(argv=None):
     ap.add_argument("--synthetic", action="store_true",
                     help="also run the generated synthetic negative samples (code check only)")
     ap.add_argument("--no-real", action="store_true",
-                    help="do not run the real snapshots/rej* photos")
+                    help="do not run the real data/photos/rej* photos")
     ap.add_argument("--no-controls", action="store_true",
                     help="do not run the positive control snapshots")
     args = ap.parse_args(argv)
 
     cases = collect_cases(args)
     if not cases:
-        raise SystemExit("Nothing to run. Add real photos as snapshots/rej*, pass images, "
+        raise SystemExit("Nothing to run. Add real photos as data/photos/rej*, pass images, "
                          "or use --synthetic.")
     rows = run(cases)
     return 0 if save(rows) else 1

@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-24T12:10:40+00:00",
-  "python": "3.13.1",
-  "numpy": "2.5.5",
-  "opencv": "5.1.0",
-  "platform": "Windows-11-10.0.26300-SP0",
-  "project_root": "D:\\project\\cv_last\\without-scrshot-vid",
-  "results_dir": "D:\\project\\cv_last\\without-scrshot-vid\\t6_scratch\\T6_results",
+  "generated_at": "2026-12-26T10:54:00+00:00",
+  "python": "3.14.2",
+  "numpy": "2.5.4",
+  "opencv": "5.0.0",
+  "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+  "project_root": "/home/eliasnadder/Projects/CV/project/without-scrshot-vid",
+  "results_dir": "/home/eliasnadder/Projects/CV/project/without-scrshot-vid/results/t6",
   "summary": {
-    "PASS": 7,
-    "WARN": 1,
+    "PASS": 8,
+    "WARN": 0,
     "FAIL": 0
   },
   "tests": [
     {
       "name": "numpy_only_and_theory",
-      "status": "WARN",
-      "summary": "NumPy-only modules and THEORY.md OK, but inverse_warp_bilinear has 2 loop(s) (T6.2 requires NumPy vectorization without pixel loops)",
+      "status": "PASS",
+      "summary": "NumPy-only modules, vectorized warp and THEORY.md OK",
       "tolerance": "5 module files must import/call NumPy only; THEORY.md present (>=100 words, >=4 questions); T6.2 warp pixel loops should be 0 (reported as WARN)",
       "metrics": {
         "module_files_checked": 5,
@@ -23,7 +23,7 @@
         "theory_exists": 1,
         "theory_words": 243,
         "theory_questions": 4,
-        "warp_pixel_loop_nodes": 2
+        "warp_pixel_loop_nodes": 0
       },
       "details": [
         "homography.py: imports=['numpy']",
@@ -32,7 +32,7 @@
         "components.py: imports=['numpy']",
         "template_match.py: imports=['numpy']"
       ],
-      "elapsed_ms": 23.16
+      "elapsed_ms": 44.19
     },
     {
       "name": "homography_dlt_vs_cv2",
@@ -47,16 +47,16 @@
         "snapshots_skipped": 0
       },
       "details": [
-        "snap_1798052388680.png (8x8) fwd: corner_err=1.71e-13px dense_diff=3.05e-05px",
+        "snap_1798052388680.png (8x8) fwd: corner_err=1.69e-13px dense_diff=3.05e-05px",
         "snap_1798052388680.png (8x8) rev: corner_err=1.71e-13px dense_diff=1.55e-05px",
-        "snap_1798050037411.png (10x10) fwd: corner_err=2.84e-13px dense_diff=4.4e-05px",
+        "snap_1798050037411.png (10x10) fwd: corner_err=1.72e-13px dense_diff=4.4e-05px",
         "snap_1798050037411.png (10x10) rev: corner_err=1.71e-13px dense_diff=2.71e-05px",
         "snap_1798052645810.png (16x16) fwd: corner_err=4.55e-13px dense_diff=5.09e-05px",
-        "snap_1798052645810.png (16x16) rev: corner_err=7.11e-14px dense_diff=2.78e-05px",
-        "synthetic_quad fwd: corner_err=2.27e-13px dense_diff=1.5e-05px",
-        "synthetic_quad rev: corner_err=2.06e-13px dense_diff=3.04e-05px"
+        "snap_1798052645810.png (16x16) rev: corner_err=1.42e-13px dense_diff=2.78e-05px",
+        "synthetic_quad fwd: corner_err=3.41e-13px dense_diff=1.5e-05px",
+        "synthetic_quad rev: corner_err=1.14e-13px dense_diff=3.04e-05px"
       ],
-      "elapsed_ms": 559.91
+      "elapsed_ms": 1043.41
     },
     {
       "name": "ransac_vs_cv2",
@@ -69,36 +69,36 @@
         "worst_inlier_mask_agreement": 0.95,
         "worst_median_true_error_px": 0.1229,
         "worst_max_true_error_px": 0.4846,
-        "scratch_total_ms": 38.81,
-        "cv2_total_ms": 6.22
+        "scratch_total_ms": 83.28,
+        "cv2_total_ms": 7.73
       },
       "details": [
-        "outliers=20%: inliers scratch=90 cv2=96 count_diff=6 mask_agree=0.950 clean_err_med=0.122px max=0.417px time scratch=8.8ms cv2=1.8ms",
-        "outliers=30%: inliers scratch=84 cv2=84 count_diff=0 mask_agree=1.000 clean_err_med=0.095px max=0.284px time scratch=11.1ms cv2=1.5ms",
-        "outliers=40%: inliers scratch=72 cv2=72 count_diff=0 mask_agree=1.000 clean_err_med=0.123px max=0.485px time scratch=18.9ms cv2=2.9ms"
+        "outliers=20%: inliers scratch=90 cv2=96 count_diff=6 mask_agree=0.950 clean_err_med=0.122px max=0.417px time scratch=18.7ms cv2=1.5ms",
+        "outliers=30%: inliers scratch=84 cv2=84 count_diff=0 mask_agree=1.000 clean_err_med=0.095px max=0.284px time scratch=23.5ms cv2=1.2ms",
+        "outliers=40%: inliers scratch=72 cv2=72 count_diff=0 mask_agree=1.000 clean_err_med=0.123px max=0.485px time scratch=41.0ms cv2=5.0ms"
       ],
-      "elapsed_ms": 75.02
+      "elapsed_ms": 134.34
     },
     {
       "name": "warp_vs_cv2",
       "status": "PASS",
-      "summary": "4 warp cases: max diff 0, worst mean 0.00000, pixels>1 0; 240x240 scratch 659 ms vs cv2 0.2 ms",
+      "summary": "4 warp cases: max diff 1, worst mean 0.00009, pixels>1 0; 240x240 scratch 20 ms vs cv2 0.1 ms",
       "tolerance": "uint8 output vs cv2.warpPerspective(INTER_LINEAR): max |diff| <= 1, pixels with |diff| > 1 must be 0, mean |diff| <= 0.05",
       "metrics": {
         "cases": 4,
-        "worst_max_abs_diff": 0,
-        "worst_mean_abs_diff": 0.0,
+        "worst_max_abs_diff": 1,
+        "worst_mean_abs_diff": 9e-05,
         "pixels_with_diff_gt1": 0,
-        "bench_240x240_scratch_ms": 659.4,
-        "bench_240x240_cv2_ms": 0.19
+        "bench_240x240_scratch_ms": 20.2,
+        "bench_240x240_cv2_ms": 0.13
       },
       "details": [
         "gray_border0: shape=(55, 70) max_diff=0 mean_diff=0.00000 pixels_gt1=0",
         "gray_border17: shape=(55, 70) max_diff=0 mean_diff=0.00000 pixels_gt1=0",
         "color_border17: shape=(55, 70, 3) max_diff=0 mean_diff=0.00000 pixels_gt1=0",
-        "project_t2_warp_snap_1798052388680.png_crop128: shape=(100, 112) max_diff=0 mean_diff=0.00000 pixels_gt1=0"
+        "project_t2_warp_snap_1798052388680.png_crop128: shape=(100, 112) max_diff=1 mean_diff=0.00009 pixels_gt1=0"
       ],
-      "elapsed_ms": 1018.73
+      "elapsed_ms": 40.06
     },
     {
       "name": "morphology_vs_cv2",
@@ -113,7 +113,7 @@
       "details": [
         "24 checks (2 masks x 3 kernels x 4 operations), 0 differing pixels total"
       ],
-      "elapsed_ms": 10.96
+      "elapsed_ms": 10.5
     },
     {
       "name": "components_vs_cv2",
@@ -125,8 +125,8 @@
         "failed_checks": 0,
         "stats_max_abs_diff": 0,
         "centroid_max_abs_diff": 0.0,
-        "scratch_ms_random100x80_conn8": 32.41,
-        "cv2_ms_random100x80_conn8": 0.358
+        "scratch_ms_random100x80_conn8": 28.16,
+        "cv2_ms_random100x80_conn8": 0.261
       },
       "details": [
         "project_ink_128 conn4: OK labels=5 (background + 5 blobs)",
@@ -138,33 +138,33 @@
         "ones_40x40 conn4: OK labels=1 (background + 1 blobs)",
         "ones_40x40 conn8: OK labels=1 (background + 1 blobs)"
       ],
-      "elapsed_ms": 200.09
+      "elapsed_ms": 232.59
     },
     {
       "name": "ncc_vs_cv2",
       "status": "PASS",
-      "summary": "2 maps: max diff 2.02e-04, peak matches=True; scalar max diff 1.84e-09; zero-variance ok=True",
+      "summary": "2 maps: max diff 1.69e-04, peak matches=True; scalar max diff 1.84e-09; zero-variance ok=True",
       "tolerance": "NCC map vs cv2.matchTemplate(TM_CCOEFF_NORMED): synthetic max |diff| <= 1e-4, real project warp max |diff| <= 1e-3 (cv2 accumulates in float32) and mean <= 1e-4, same peak, peak matches direct float64 ncc <= 1e-5; scalar ncc <= 1e-5; zero-variance inputs return finite 0",
       "metrics": {
         "map_cases": 2,
-        "map_max_abs_diff": 0.000202492,
-        "map_mean_abs_diff": 1.1296e-05,
+        "map_max_abs_diff": 0.000169173,
+        "map_mean_abs_diff": 1.092e-05,
         "peak_location_matches_cv2": 1,
         "scalar_max_abs_diff": 2e-09,
         "zero_variance_returns_zero": 1
       },
       "details": [
-        "synthetic_60x50_tpl16: map shape=(45, 35) max_diff=6.983e-07 (tol 0.0001) mean_diff=1.357e-07 peak=(8,10) same_argmax=True peak_vs_exact_ncc_diff=0.00e+00 -> PASS",
-        "project_t2_warp_snap_1798052388680.png_cell0: map shape=(97, 97) max_diff=2.025e-04 (tol 0.001) mean_diff=1.130e-05 peak=(6,6) same_argmax=True peak_vs_exact_ncc_diff=0.00e+00 -> PASS",
+        "synthetic_60x50_tpl16: map shape=(45, 35) max_diff=7.004e-07 (tol 0.0001) mean_diff=1.336e-07 peak=(8,10) same_argmax=True peak_vs_exact_ncc_diff=0.00e+00 -> PASS",
+        "project_t2_warp_snap_1798052388680.png_cell0: map shape=(97, 97) max_diff=1.692e-04 (tol 0.001) mean_diff=1.092e-05 peak=(6,6) same_argmax=True peak_vs_exact_ncc_diff=0.00e+00 -> PASS",
         "scalar ncc vs cv2 on 3 equal-size pairs: max diff 1.836e-09",
         "zero-variance handling (scalar + both map inputs) -> 0 and finite: True"
       ],
-      "elapsed_ms": 139.12
+      "elapsed_ms": 196.73
     },
     {
       "name": "t6_reader_vs_main",
       "status": "PASS",
-      "summary": "grid 8x8: T6 64/64 (100.0%) vs main 64/64 (100.0%), top-1 agreement 100.0%, time T6 1536 ms vs main 128 ms",
+      "summary": "grid 8x8: T6 64/64 (100.0%) vs main 64/64 (100.0%), top-1 agreement 100.0%, time T6 2686 ms vs main 289 ms",
       "tolerance": "T6 reader top-1 accuracy >= main reader accuracy - 5 percentage points and >= 85% on the same saved warp (speed is only reported)",
       "metrics": {
         "grid": "8x8",
@@ -173,15 +173,15 @@
         "t6_accuracy_percent": 100.0,
         "accuracy_drop_pp": 0.0,
         "top1_agreement_percent": 100.0,
-        "main_read_ms": 128.3,
-        "t6_read_ms": 1536.2,
-        "t6_time_vs_main": 11.97
+        "main_read_ms": 288.7,
+        "t6_read_ms": 2686.1,
+        "t6_time_vs_main": 9.3
       },
       "details": [
-        "warp: results\\T2\\t2_warp_snap_1798052388680.png",
-        "truth: experiments\\Truth\\truth_8.txt"
+        "warp: results/T2/t2_warp_snap_1798052388680.png",
+        "truth: data/truth/truth_8.txt"
       ],
-      "elapsed_ms": 1863.37
+      "elapsed_ms": 3104.45
     }
   ]
 }

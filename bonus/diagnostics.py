@@ -1,6 +1,6 @@
 """P09.1 on-demand diagnostic capture utility (never saves continuously).
 
-Saves a timestamped folder under `bonus/results/diag_<timestamp>/` containing:
+Saves a timestamped folder under `results/bonus/diag_<timestamp>/` containing:
 - raw_frame.png
 - rectified_grid.png
 - voted_matrix.json (matrix, top-3 candidates, confidence, dot features, found words, timings)

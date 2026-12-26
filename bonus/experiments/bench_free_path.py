@@ -1,8 +1,8 @@
 """Reproducible Bonus B2 performance benchmark on 16x16 grids with 10 words.
 
 Outputs:
-    bonus/results/b2_benchmark.csv
-    bonus/results/b2_benchmark.json
+    results/bonus/b2_benchmark.csv
+    results/bonus/b2_benchmark.json
 """
 import csv
 import json
@@ -106,7 +106,7 @@ def _run_case(name, cands, words, mode="exhaustive", repeats=25, **kwargs):
 
 
 def main():
-    out_dir = os.path.join(os.path.dirname(__file__), "..", "results")
+    out_dir = os.path.join(os.path.dirname(__file__), "..", "..", "results", "bonus")
     os.makedirs(out_dir, exist_ok=True)
 
     cases = [

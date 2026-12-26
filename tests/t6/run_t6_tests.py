@@ -1,9 +1,9 @@
 """T6 tests: compare the NumPy-only T6 modules against OpenCV on project data.
 
 Run from the project root:
-    .venv\\Scripts\\python.exe t6_scratch\\tests\\run_t6_tests.py
+    .venv\\Scripts\\python.exe tests\\t6\\run_t6_tests.py
 
-Results are written to t6_scratch/T6_results/:
+Results are written to results/t6/:
     t6_results.json, t6_results.csv, t6_report.md
 Exit code is 0 when no test failed (warnings are allowed), 1 otherwise.
 """
@@ -23,9 +23,9 @@ import cv2
 import numpy as np
 
 TESTS_DIR = Path(__file__).resolve().parent
-T6_DIR = TESTS_DIR.parent
-ROOT = T6_DIR.parent
-RESULTS_DIR = T6_DIR / "T6_results"
+ROOT = TESTS_DIR.parent.parent
+T6_DIR = ROOT / "t6_scratch"
+RESULTS_DIR = ROOT / "results" / "t6"
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -118,7 +118,7 @@ def test_numpy_only_and_theory():
         if used_forbidden:
             violations.append(f"{name}: references {used_forbidden}")
 
-    theory_path = T6_DIR / "THEORY.md"
+    theory_path = ROOT / "docs" / "THEORY_T6.md"
     theory_text = theory_path.read_text(encoding="utf-8") if theory_path.is_file() else ""
     theory_words = len(theory_text.split())
     qa_count = sum(1 for line in theory_text.splitlines()
@@ -164,7 +164,7 @@ def test_numpy_only_and_theory():
 def test_homography_dlt_vs_cv2():
     cases, skipped = [], []
     for name, label in SNAPSHOT_CASES:
-        path = ROOT / "snapshots" / name
+        path = ROOT / "data" / "photos" / name
         if not path.is_file():
             skipped.append(f"{name}: snapshot missing")
             continue
@@ -567,13 +567,13 @@ def test_t6_reader_vs_main():
     chosen = None
     for label, warp_name, truth_name in READER_CASES:
         warp_path = ROOT / "results" / "T2" / warp_name
-        truth_path = ROOT / "experiments" / "Truth" / truth_name
+        truth_path = ROOT / "data" / "truth" / truth_name
         if warp_path.is_file() and truth_path.is_file():
             chosen = (label, warp_path, truth_path)
             break
     if chosen is None:
         raise FileNotFoundError(
-            "Need a saved warp results/T2/t2_warp_snap_*.png and its truth file in experiments/Truth/ "
+            "Need a saved warp results/T2/t2_warp_snap_*.png and its truth file in data/truth/ "
             "(e.g. run experiments/t2_demo.py and t3_report.py first)")
     label, warp_path, truth_path = chosen
     warp = cv2.imread(str(warp_path), cv2.IMREAD_GRAYSCALE)
