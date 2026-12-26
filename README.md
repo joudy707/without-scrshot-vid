@@ -25,7 +25,6 @@ Matplotlib, as noted below.
 | `snapshots\` | Sample paper snapshots, negative/rejection photos, and screenshots |
 | `results\` | Saved experiment outputs (`T1`–`T5`, `t6_live.json`) |
 | `words*.txt` | Word lists for the three paper sizes plus decoy lists for T3 |
-| `AI_LOG.md` | AI-assistance log (Arabic) for the core project |
 | `requirements.txt` | Core runtime dependencies (`opencv-python`, `numpy`) |
 
 ---
@@ -388,10 +387,6 @@ The `bonus\` folder adds two extensions without modifying the core
 - **Results:** `bonus\results\` (benchmarks, evaluation CSVs/plots, verification images).
 - **Demos and data:** `bonus\demos\` (printable puzzles and tilted scenes) and
   `bonus\data\` (bonus word lists and ground truths).
-- **Documentation:** `bonus\README.md`, `bonus\PROJECT_UNDERSTANDING.md`,
-  `bonus\TECHNICAL_EXPLANATION_AR.md`, `bonus\AI_LOG.md`,
-  `bonus\IMPLEMENTATION_STATUS.md`, `bonus\FINAL_DELIVERY_REPORT.md`.
-
 ---
 
 ## 4. Unit tests
