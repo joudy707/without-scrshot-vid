@@ -1,0 +1,7 @@
+scenario,grid_size,word_count,mode,words_found,total_paths,nodes_visited,truncated,mean_ms,median_ms,p95_ms,max_ms,within_15fps_budget
+typical_10words_exhaustive,16x16,10,exhaustive,10,16,169,False,0.772,0.726,1.196,1.264,True
+bent_words_extra_copies_exhaustive,16x16,10,exhaustive,10,85,414,False,1.281,1.187,2.083,2.494,True
+multi_path_pocket_exhaustive,16x16,10,exhaustive,9,35,231,False,1.199,1.181,1.755,1.852,True
+absent_words_exhaustive,16x16,10,exhaustive,1,1,101,False,0.546,0.477,0.88,0.914,True
+repeated_char_stress_bounded,16x16,1,bounded,1,200,50001,True,31.796,24.888,45.364,46.716,True
+repeated_char_2words_bounded,16x16,2,bounded,2,400,50001,True,24.994,25.364,25.7,25.735,True

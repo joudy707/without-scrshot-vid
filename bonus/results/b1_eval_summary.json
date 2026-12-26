@@ -1,0 +1,54 @@
+{
+  "evaluation_type": "SYNTHETIC_ISOLATED_GLYPHS",
+  "cell_px_baseline": 48,
+  "arabic_seen": {
+    "total": 280,
+    "top1_acc": 0.9821428571428571,
+    "top3_acc": 1.0,
+    "empty_reject_rate": 0.0,
+    "dot_count_acc": 0.9,
+    "mean_cell_ms": 2.8808439285480096,
+    "median_cell_ms": 2.7917999996134313
+  },
+  "arabic_heldout": {
+    "total": 168,
+    "top1_acc": 0.9107142857142857,
+    "top3_acc": 0.9702380952380952,
+    "empty_reject_rate": 0.0,
+    "dot_count_acc": 0.8809523809523809,
+    "mean_cell_ms": 3.041117261924834,
+    "median_cell_ms": 2.925150000010035
+  },
+  "english_seen": {
+    "total": 156,
+    "top1_acc": 1.0,
+    "top3_acc": 1.0,
+    "empty_reject_rate": 0.0,
+    "dot_count_acc": null,
+    "mean_cell_ms": 1.6405096153635104,
+    "median_cell_ms": 1.5548000001217588
+  },
+  "english_heldout": {
+    "total": 156,
+    "top1_acc": 0.9551282051282052,
+    "top3_acc": 1.0,
+    "empty_reject_rate": 0.0,
+    "dot_count_acc": null,
+    "mean_cell_ms": 1.607258974381227,
+    "median_cell_ms": 1.533600000129809
+  },
+  "estimated_grid_read_ms_10x10": {
+    "arabic": 304.1,
+    "english": 160.7
+  },
+  "estimated_grid_read_ms_16x16": {
+    "arabic": 778.5,
+    "english": 411.5
+  },
+  "min_reliable_cell_px_90pct_and_85dot": 36,
+  "missing_dot_test": {
+    "overall_top1_without_dots": 0.067,
+    "overall_top3_without_dots": 0.5,
+    "note": "Erasing dots severely degrades dotted-letter Top-1 accuracy as expected; dotless siblings absorb errors."
+  }
+}

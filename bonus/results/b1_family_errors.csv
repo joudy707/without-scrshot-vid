@@ -1,0 +1,10 @@
+﻿family,members,samples,accuracy,within_family_errors,outside_family_errors,no_prediction,top_confusions
+baa_group,بتثني,30,0.9,3,0,0,"ت->ث(2), ي->ث(1)"
+jeem_group,جحخ,18,0.889,0,2,0,"ح->ه(1), خ->غ(1)"
+dal_group,دذ,12,0.833,0,2,0,"د->ط(1), ذ->ن(1)"
+raa_group,رز,12,1.0,0,0,0,
+seen_group,سش,12,1.0,0,0,0,
+sad_group,صض,12,0.833,0,2,0,ص->س(2)
+taa_group,طظ,12,0.833,0,2,0,"ط->ش(1), ظ->ش(1)"
+ain_group,عغ,12,1.0,0,0,0,
+faa_group,فق,12,1.0,0,0,0,
