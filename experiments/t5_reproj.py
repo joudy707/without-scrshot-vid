@@ -1,5 +1,5 @@
 """Reprojection error at the grid corners:
-python experiments/t5_reproj.py video.mp4 words.txt
+python experiments/t5_reproj.py video.mp4 data/words/words_10.txt [output.json]
 Every 10th frame we run the full grid detection and compare its corners with the tracked ones."""
 import json
 import os
@@ -33,5 +33,6 @@ if errors:
 else:
     out = {"compared_frames": 0}
 print(json.dumps(out, indent=2))
-os.makedirs("results", exist_ok=True)
-json.dump(out, open("results/t5_reproj.json", "w"), indent=2)
+out_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..", "results", "T5", "t5_reproj.json")
+os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+json.dump(out, open(out_path, "w"), indent=2)

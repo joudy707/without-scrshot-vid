@@ -1,7 +1,7 @@
 """T4.4 controlled scale, in-plane rotation, perspective tilt and tracking experiment.
 
 Run from the project root, for example:
-    python experiments/t4_limits.py snapshots/snap_....png experiments/Truth/truth.txt
+    python experiments/t4_limits.py data/photos/snap_....png data/truth/truth_10.txt
 
 Outputs are new CSV files under results/T4; existing results are left untouched.
 The 95% reading and 5 px corner RMSE cutoffs are experiment criteria, not project specs.

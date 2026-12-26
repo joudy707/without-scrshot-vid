@@ -77,7 +77,7 @@ def run_profile():
 def run_stress():
     reader = ArabicLetterReader()
     sheet = cv2.imread(os.path.join("bonus", "demos", "puzzle_b1_arabic.png"))
-    with open(os.path.join("bonus", "data", "truth_ar.json"), encoding="utf-8") as f:
+    with open(os.path.join("data", "truth", "truth_ar.json"), encoding="utf-8") as f:
         truth = json.load(f)
     words = truth["words"]
 

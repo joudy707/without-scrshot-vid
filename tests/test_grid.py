@@ -56,7 +56,7 @@ def test_too_small_is_rejected_not_miscounted():
 def test_big_letters_paper_is_stable():
     """Real photo of the paper with big letters / pale frame: small changes (zoom, rotation,
     shift, brightness, blur, noise) must not make the detection drop out."""
-    clean = cv2.imread(os.path.join(os.path.dirname(__file__), "data", "big_paper.png"))
+    clean = cv2.imread(os.path.join(os.path.dirname(__file__), "fixtures", "big_paper.png"))
     H, W = clean.shape[:2]
     rng = np.random.default_rng(0)
     ok = 0; N = 40

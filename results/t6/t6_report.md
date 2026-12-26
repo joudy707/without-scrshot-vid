@@ -3,7 +3,7 @@
 - Generated (UTC): 2026-12-24T12:10:40+00:00
 - Environment: Python 3.13.1, NumPy 2.5.5, OpenCV 5.1.0
 - Summary: **7 PASS, 1 WARN, 0 FAIL**
-- Run: `.venv\Scripts\python.exe t6_scratch\tests\run_t6_tests.py`
+- Run: `.venv\Scripts\python.exe tests\t6\run_t6_tests.py`
 
 | Test | Status | Time (ms) | Key result | Tolerance |
 |---|---|---:|---|---|
@@ -91,4 +91,4 @@
 - Metrics: `grid`=8x8, `cells`=64, `main_accuracy_percent`=100, `t6_accuracy_percent`=100, `accuracy_drop_pp`=0, `top1_agreement_percent`=100, `main_read_ms`=128.3, `t6_read_ms`=1536.2, `t6_time_vs_main`=11.97
 - Tolerance: T6 reader top-1 accuracy >= main reader accuracy - 5 percentage points and >= 85% on the same saved warp (speed is only reported)
 - warp: results\T2\t2_warp_snap_1798052388680.png
-- truth: experiments\Truth\truth_8.txt
+- truth: data\truth\truth_8.txt

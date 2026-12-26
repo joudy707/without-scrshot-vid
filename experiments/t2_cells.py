@@ -1,7 +1,7 @@
 """Visualize cell centers and neighbors for one detected grid.
 
 Usage: python experiments/t2_cells.py path/to/image.jpg
-Saves a marked image in results/ and prints one center cell and one corner cell.
+Saves a marked image in results/T2/ and prints one center cell and one corner cell.
 """
 import os
 import sys
@@ -41,9 +41,9 @@ def main(path):
 
     mark(middle, center_neighbors, (0, 220, 0), "CENTER (green)")
     mark(corner, corner_neighbors, (0, 140, 255), "CORNER (orange)")
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "results", "T2"), exist_ok=True)
     base = os.path.splitext(os.path.basename(path))[0]
-    output = os.path.join(ROOT, "results", f"t2_cells_{base}.png")
+    output = os.path.join(ROOT, "results", "T2", f"t2_cells_{base}.png")
     cv2.imwrite(output, out)
 
     print(f"Grid: {result.rows} rows x {result.cols} columns")

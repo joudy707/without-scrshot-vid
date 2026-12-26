@@ -9,7 +9,7 @@ Run from the project root:
     python experiments/t3_tolerant_fp.py
 
 Reads the saved warps in results/T2/ (each paper uses its own word list) and
-writes into results/ (move the t3_tolerant_* files to results/T3/ afterwards):
+writes into results/T3/:
     t3_tolerant_fp.csv       one row per (condition, image, absent word)
     t3_tolerant_summary.csv  false-positive rate by condition and word length
     t3_tolerant_cases.csv    real "found with doubt" cases for words that ARE
@@ -36,12 +36,12 @@ sys.path.insert(0, ROOT)
 from ar_wordsearch.reader import LetterReader
 from ar_wordsearch.search import find_word, low_cells, search_all
 
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.path.join(ROOT, "results", "T3")
 WARPS = os.path.join(ROOT, "results", "T2")
 ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 PAPER_WORDS = {
-    "truth.txt": ("words.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
+    "truth_10.txt": ("words_10.txt", ["1798049985198", "1798050037411", "1798050068854", "1798052797032"]),
     "truth_8.txt": ("words_8.txt", ["1798052317974", "1798052388680", "1798052421109", "1798052751155"]),
     "truth_16.txt": ("words_16.txt", ["1798052556981", "1798052645810"]),
 }
@@ -55,20 +55,20 @@ def paper_for(warp_path):
     name = os.path.basename(warp_path)
     for truth_file, (words_file, ids) in PAPER_WORDS.items():
         if any(i in name for i in ids):
-            return words_file, read_words(os.path.join(ROOT, words_file))
-    return "words.txt", read_words(os.path.join(ROOT, "words.txt"))
+            return words_file, read_words(os.path.join(ROOT, "data", "words", words_file))
+    return "words_10.txt", read_words(os.path.join(ROOT, "data", "words", "words_10.txt"))
 
 
 def absent_words(present):
-    """Words from words2/words3 + seeded random 3-7 letter words, not in present."""
+    """Words from absent_1/absent_2 + seeded random 3-7 letter words, not in present."""
     known = set(present)
-    for fname in ("words.txt", "words2.txt", "words3.txt", "words_8.txt", "words_16.txt"):
-        path = os.path.join(ROOT, fname)
+    for fname in ("words_10.txt", "absent_1.txt", "absent_2.txt", "words_8.txt", "words_16.txt"):
+        path = os.path.join(ROOT, "data", "words", fname)
         if os.path.isfile(path):
             known.update(read_words(path))
     out = []
-    for fname in ("words2.txt", "words3.txt"):
-        path = os.path.join(ROOT, fname)
+    for fname in ("absent_1.txt", "absent_2.txt"):
+        path = os.path.join(ROOT, "data", "words", fname)
         if os.path.isfile(path):
             for w in read_words(path):
                 if w not in present and w not in out:
@@ -207,8 +207,8 @@ def main():
                   f"tolerant_FP={row['tolerant_false_positives']}/{row['tested']} "
                   f"({row['fp_rate_pct']}%)")
     print(f"real 'found with doubt' cases (clean): {len(case_rows)}")
-    print("saved results/t3_tolerant_fp.csv, results/t3_tolerant_summary.csv, "
-          "results/t3_tolerant_cases.csv")
+    print("saved results/T3/t3_tolerant_fp.csv, results/T3/t3_tolerant_summary.csv, "
+          "results/T3/t3_tolerant_cases.csv")
 
 
 if __name__ == "__main__":

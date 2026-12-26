@@ -45,7 +45,7 @@ flowchart LR
 | T3 — Letter Recognition & Word Search | Implemented | `reader.py` (CC + 32x32 normalized NCC template matching, 6 fonts in `templates.npz`, R/D heuristics), `search.py` (8-dir exact + tolerant low-conf search), `tests/test_reader.py`, `tests/test_search.py`, `results/T3/` |
 | T4 — Tracking & Robustness | Implemented | `tracker.py` (LK fwd-bwd + RANSAC H + spatial support/uncertainty checks + raw/normalized fallback), `pipeline.py` (5-state machine, sliced reading, 3-read voting, Laplacian sharpness gate, replacement detection, sub-cell occlusion NCC), `results/T4/t4_measure.json` (0.2% full detect, 54.6 median FPS on 1047-frame video) |
 | T5 — AR Projection & Integration | Implemented | `overlay.py` (cached premultiplied alpha overlay, occlusion mask erosion/blur, inverse perspective warp, status bar), `app.py`, `results/T5/t5_reproj.json` (2.02 px mean, 2.05 px median) |
-| T6 — Optional Make-up (NumPy-only) | Implemented (separate) | `t6_scratch/` + `t6_scratch/T6_results/t6_report.md` (7 PASS, 1 WARN on warp loops, 0 FAIL) |
+| T6 — Optional Make-up (NumPy-only) | Implemented (separate) | `t6_scratch/` + `results/t6/t6_report.md` (7 PASS, 1 WARN on warp loops, 0 FAIL) |
 
 ## 4. Key Integration Risks & Mitigations
 

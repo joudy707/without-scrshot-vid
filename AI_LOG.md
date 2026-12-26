@@ -1,4 +1,4 @@
-# AI Assistance Log (`bonus/AI_LOG.md`)
+# AI Assistance Log (`AI_LOG.md`)
 
 **Date:** 2026-12-26  
 **Scope:** Isolated bonus extension under `bonus/` only (baseline commit `d2cbfaf`, branch `development/bonus-isolated`). No existing core files modified.

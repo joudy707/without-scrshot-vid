@@ -12,3 +12,11 @@ __pycache__/
 *.avi
 *.mov
 *.mkv
+
+# Runtime `s`-key snapshots (curated photos live in data/photos/)
+snapshots/*
+!snapshots/.gitkeep
+
+# Bonus runtime captures (final bonus outputs live in results/bonus/)
+results/bonus/snapshots/
+results/bonus/diag_*/

@@ -52,29 +52,29 @@ Use `-B` when invoking Python to avoid writing `__pycache__` into the existing c
 
 ### Original Core Application (Unchanged)
 ```powershell
-& $PY -B -m ar_wordsearch --source 0 --words words.txt --mirror
+& $PY -B -m ar_wordsearch --source 0 --words data\words\words_10.txt --mirror
 ```
 
 ### Bonus B2 — Free-Path (English)
 ```powershell
-& $PY -B -m bonus --mode free-path --source 0 --words bonus\data\words_free_path.txt
+& $PY -B -m bonus --mode free-path --source 0 --words data\words\words_free_path.txt
 ```
 
 ### Bonus B1 — Arabic Letters Support
 ```powershell
-& $PY -B -m bonus --mode arabic --source 0 --words bonus\data\words_ar.txt
+& $PY -B -m bonus --mode arabic --source 0 --words data\words\words_ar.txt
 ```
 
 ### Combined Mode — Arabic Free-Path (B1 + B2)
 ```powershell
-& $PY -B -m bonus --mode arabic-free-path --source 0 --words bonus\data\words_ar_free_path.txt
+& $PY -B -m bonus --mode arabic-free-path --source 0 --words data\words\words_ar_free_path.txt
 ```
 
 Add `--mirror` for a selfie-mirrored display (recognition remains unmirrored and accurate). Add `--debug` to start with HUD/state diagnostics enabled. For single-image verification:
 
 ```powershell
-& $PY -B -m bonus --mode free-path --single-image --source bonus\demos\scene_b2_tilted.png --words bonus\data\words_free_path.txt --save-out bonus\results\verify_b2_scene_path1.png
-& $PY -B -m bonus --mode arabic --single-image --source bonus\demos\scene_b1_tilted.png --words bonus\data\words_ar.txt --save-out bonus\results\verify_b1_p09.png
+& $PY -B -m bonus --mode free-path --single-image --source bonus\demos\scene_b2_tilted.png --words data\words\words_free_path.txt --save-out results\bonus\verify_b2_scene_path1.png
+& $PY -B -m bonus --mode arabic --single-image --source bonus\demos\scene_b1_tilted.png --words data\words\words_ar.txt --save-out results\bonus\verify_b1_p09.png
 ```
 
 ---
@@ -85,8 +85,8 @@ Add `--mirror` for a selfie-mirrored display (recognition remains unmirrored and
 |---|---|
 | `q` / `Esc` | Quit and print median FPS |
 | `Space` | Pause / resume frame capture |
-| `s` | Save raw frame snapshot to `bonus\results\snapshots\` (ignored by Git) |
-| `g` | Save on-demand diagnostic bundle to `bonus\results\diag_*` (ignored by Git) |
+| `s` | Save raw frame snapshot to `results\bonus\snapshots\` (ignored by Git) |
+| `g` | Save on-demand diagnostic bundle to `results\bonus\diag_*` (ignored by Git) |
 | `r` | Reset tracking, recognition votes, and B2 path indices |
 | `d` | Toggle debug overlay (mode, FSM state, quad, match score, hidden cells, search ms) |
 | `n` | Cycle alternative valid paths in `free-path` / `arabic-free-path` modes (`[1/2]` → `[2/2]`) |
@@ -99,9 +99,9 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 | Mode | Printable Puzzle | Word List | Ground Truth | Highlights |
 |---|---|---|---|---|
-| **B2 Free-Path** | `bonus/demos/puzzle_b2_free_path.png` | `bonus/data/words_free_path.txt` | `bonus/data/truth_free_path.json` | Bent words, `PATH` (2 paths for `n`), `ABSENT` rejected |
-| **B1 Arabic** | `bonus/demos/puzzle_b1_arabic.png` | `bonus/data/words_ar.txt` | `bonus/data/truth_ar.json` | 8-dir incl. RTL, `نور` ×2 occurrences, `غائب` rejected |
-| **B1+B2 Combined** | `bonus/demos/puzzle_b1_b2_arabic_free_path.png` | `bonus/data/words_ar_free_path.txt` | `bonus/data/truth_ar_free_path.json` | Bent Arabic words, `قمر` (2 paths for `n`), `غائب` rejected |
+| **B2 Free-Path** | `bonus/demos/puzzle_b2_free_path.png` | `data/words/words_free_path.txt` | `data/truth/truth_free_path.json` | Bent words, `PATH` (2 paths for `n`), `ABSENT` rejected |
+| **B1 Arabic** | `bonus/demos/puzzle_b1_arabic.png` | `data/words/words_ar.txt` | `data/truth/truth_ar.json` | 8-dir incl. RTL, `نور` ×2 occurrences, `غائب` rejected |
+| **B1+B2 Combined** | `bonus/demos/puzzle_b1_b2_arabic_free_path.png` | `data/words/words_ar_free_path.txt` | `data/truth/truth_ar_free_path.json` | Bent Arabic words, `قمر` (2 paths for `n`), `غائب` rejected |
 
 ---
 
@@ -109,9 +109,9 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ```powershell
 # Unit & regression tests (25/25 pass)
-& $PY -B bonus\tests\test_free_path.py
-& $PY -B bonus\tests\test_arabic.py
-& $PY -B bonus\tests\test_p09_regressions.py
+& $PY -B tests\bonus\test_free_path.py
+& $PY -B tests\bonus\test_arabic.py
+& $PY -B tests\bonus\test_p09_regressions.py
 
 # B2 16x16 x 10 words benchmark
 & $PY -B bonus\experiments\bench_free_path.py
@@ -129,11 +129,11 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ## Measured Results Summary
 
-- **B2 Search Latency (16×16, 10 words, `bonus/results/b2_benchmark.{csv,json}`):**
+- **B2 Search Latency (16×16, 10 words, `results/bonus/b2_benchmark.{csv,json}`):**
   - Typical exhaustive: **0.726 ms** median (16 paths, 169 nodes, well under the 66.7 ms 15-FPS budget).
   - Bent + extra copies exhaustive: **1.187 ms** median (85 paths, 414 nodes).
   - All-`A` stress (explicit bounded mode): **24.888 ms** median (`truncated=True`).
-- **B1 Synthetic Evaluation (48 px cell, `bonus/results/b1_*`):**
+- **B1 Synthetic Evaluation (48 px cell, `results/bonus/b1_*`):**
   - Arabic **Seen** (10 fonts): Top-1 **99.3%**, Top-3 **99.6%**, Dot Acc **90.4%**.
   - Arabic **Held-Out** (6 unseen fonts): Top-1 **92.3%**, Top-3 **97.0%**, Dot Acc **88.7%**.
   - English **Held-Out** (6 unseen fonts): Top-1 **95.5%**, Top-3 **100.0%**.
@@ -157,7 +157,7 @@ Print at 100% scale on white A4 paper (or display cleanly at high brightness wit
 
 ## Additional Documentation
 
-- `bonus/PROJECT_UNDERSTANDING.md` — architecture & core integration contracts
-- `bonus/TECHNICAL_EXPLANATION_AR.md` — detailed Arabic technical guide + discussion Q&A
-- `bonus/AI_LOG.md` — documented AI assistance, accepted & rejected decisions
-- `bonus/FINAL_DELIVERY_REPORT.md` — structured delivery checklist & evidence summary
+- `docs/PROJECT_UNDERSTANDING.md` — architecture & core integration contracts
+- `docs/TECHNICAL_EXPLANATION_AR.md` — detailed Arabic technical guide + discussion Q&A
+- `AI_LOG.md` — documented AI assistance, accepted & rejected decisions
+- `docs/FINAL_DELIVERY_REPORT.md` — structured delivery checklist & evidence summary

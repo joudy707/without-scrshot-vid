@@ -1,6 +1,6 @@
 # T4 tracker reliability comparison
 
-Run: `python tests/t44_tracker_compare.py`.
+Run: `python tests/tracker_compare.py`.
 Raw per-frame measurements: `tracker_compare_20261225_162314.csv`.
 Summary and fixed-scene detection counts: `tracker_compare_20261225_162314.json`.
 

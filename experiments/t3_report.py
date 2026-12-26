@@ -18,11 +18,11 @@ sys.path.insert(0, ROOT)
 from ar_wordsearch.grid import detect_grid
 from ar_wordsearch.reader import LetterReader
 
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.path.join(ROOT, "results", "T3")
 WARPS = os.path.join(ROOT, "results", "T2")
 # which saved warp images belong to which paper (snapshot numbers)
 PAPERS = {
-    "truth.txt": ["1798049985198", "1798050037411", "1798050068854", "1798052797032"],
+    "truth_10.txt": ["1798049985198", "1798050037411", "1798050068854", "1798052797032"],
     "truth_8.txt": ["1798052317974", "1798052388680", "1798052421109", "1798052751155"],
     "truth_16.txt": ["1798052556981", "1798052645810"],
 }
@@ -48,7 +48,7 @@ def load():
         return [] if not grid.found else [(os.path.basename(sys.argv[1]), grid.warped, truth)]
     data = []
     for truth_file, ids in PAPERS.items():
-        truth_path = os.path.join(ROOT, "experiments", "Truth", truth_file)
+        truth_path = os.path.join(ROOT, "data", "truth", truth_file)
         if not os.path.isfile(truth_path):
             print("missing truth file:", truth_path)
             continue

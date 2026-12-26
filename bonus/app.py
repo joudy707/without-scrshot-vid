@@ -10,9 +10,9 @@ P09 fixes included:
   mode) saving raw frame, rectified grid, cells, body/dot segmentation, and voted matrix.
 
 Usage:
-    python -B -m bonus --mode free-path --source 0 --words bonus/data/words_free_path.txt
-    python -B -m bonus --mode arabic --source 0 --words bonus/data/words_ar.txt
-    python -B -m bonus --mode arabic-free-path --source 0 --words bonus/data/words_ar_free_path.txt
+    python -B -m bonus --mode free-path --source 0 --words data/words/words_free_path.txt
+    python -B -m bonus --mode arabic --source 0 --words data/words/words_ar.txt
+    python -B -m bonus --mode arabic-free-path --source 0 --words data/words/words_ar_free_path.txt
 """
 import argparse
 import os
@@ -145,8 +145,8 @@ def main(argv=None):
     ap.add_argument("--words", required=True, help="UTF-8 word list file (one word per line)")
     ap.add_argument("--mirror", action="store_true",
                     help="Display mirrored selfie view (recognition ALWAYS runs on unmirrored frame)")
-    ap.add_argument("--snap-dir", default=os.path.join("bonus", "results", "snapshots"))
-    ap.add_argument("--diag-dir", default=os.path.join("bonus", "results"))
+    ap.add_argument("--snap-dir", default=os.path.join("results", "bonus", "snapshots"))
+    ap.add_argument("--diag-dir", default=os.path.join("results", "bonus"))
     ap.add_argument("--save-diag", action="store_true",
                     help="Save diagnostic bundle (single-image mode)")
     ap.add_argument("--debug", action="store_true", help="Start with debug overlay enabled")

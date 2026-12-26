@@ -1,9 +1,9 @@
 # T4.5 diagnostic (synthetic only)
 
-Reproduce: `python tests/t45_conditions.py`.
-Exact whole-cell 25% occlusion run: `t45_conditions_20261225_164152.json` and CSV.
-Preliminary area-based run (10x10 masks can cut cells): `t45_conditions_20261225_164044.json`.
-Isolated final rendering mask test: `t45_mask_diagnostic_20261225_164253.json`.
+Reproduce: `python tests/tracker_conditions.py`.
+Exact whole-cell 25% occlusion run: `results/archive/t45_conditions_20261225_164152.json` and CSV.
+Preliminary area-based run (10x10 masks can cut cells): `results/archive/t45_conditions_20261225_164044.json`.
+Isolated final rendering mask test: `results/archive/t45_mask_diagnostic_20261225_164253.json`.
 
 Three photographed grids: 8x8, 10x10, 16x16. Each sequence has 80 frames with slow
 translation, ten initially clear frames, progressive disturbance, a hold, then removal.

@@ -1,12 +1,12 @@
-"""T2 experiment: run grid detection on snapshots, save overlays/warps + CSV.
-Usage:  python experiments/t2_demo.py snapshots/paper1  [more files/folders]
+"""T2 experiment: run grid detection on photos, save overlays/warps + CSV.
+Usage:  python experiments/t2_demo.py data/photos/paper1  [more files/folders]
 """
 import sys, os, glob, csv, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import cv2
 from ar_wordsearch.grid import detect_grid, draw_overlay
 
-RESULTS_DIR = os.path.join("results", "T2")
+RESULTS_DIR = os.path.join(os.path.dirname(__file__), "..", "results", "T2")
 
 def collect(args):
     files = []

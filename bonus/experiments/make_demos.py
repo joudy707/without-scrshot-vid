@@ -2,12 +2,12 @@
 tilted camera scenes for BOTH Bonus B2 (Free-Path) and Bonus B1 (Arabic), plus combined B1+B2.
 
 Outputs:
-    bonus/data/words_free_path.txt
-    bonus/data/truth_free_path.json
-    bonus/data/words_ar.txt
-    bonus/data/truth_ar.json
-    bonus/data/words_ar_free_path.txt
-    bonus/data/truth_ar_free_path.json
+    data/words/words_free_path.txt
+    data/truth/truth_free_path.json
+    data/words/words_ar.txt
+    data/truth/truth_ar.json
+    data/words/words_ar_free_path.txt
+    data/truth/truth_ar_free_path.json
     bonus/demos/puzzle_b2_free_path.png            (printable)
     bonus/demos/puzzle_b1_arabic.png               (printable)
     bonus/demos/puzzle_b1_b2_arabic_free_path.png  (printable)
@@ -28,7 +28,9 @@ from bonus.arabic.alphabet import ARABIC_28
 from bonus.visualization.arabic_status import shape_arabic_for_display
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-DATA_DIR = os.path.join(ROOT, "data")
+PROJECT_ROOT = os.path.join(ROOT, "..")
+WORDS_DIR = os.path.join(PROJECT_ROOT, "data", "words")
+TRUTH_DIR = os.path.join(PROJECT_ROOT, "data", "truth")
 DEMO_DIR = os.path.join(ROOT, "demos")
 FONTS_DIR = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
 
@@ -229,14 +231,15 @@ def _build_b1_b2_demo():
 
 
 def main():
-    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(WORDS_DIR, exist_ok=True)
+    os.makedirs(TRUTH_DIR, exist_ok=True)
     os.makedirs(DEMO_DIR, exist_ok=True)
 
     # B2 English Free-Path
     g2, w2, p2 = _build_b2_demo()
-    with open(os.path.join(DATA_DIR, "words_free_path.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(WORDS_DIR, "words_free_path.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(w2) + "\n")
-    with open(os.path.join(DATA_DIR, "truth_free_path.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(TRUTH_DIR, "truth_free_path.json"), "w", encoding="utf-8") as f:
         json.dump({"grid": ["".join(r) for r in g2], "words": w2, "sample_paths": p2}, f, indent=2)
     s2 = _render_sheet(g2, "WORD SEARCH - FREE PATH (B2)", w2, font_name="arialbd.ttf", cell=76, is_arabic=False)
     cv2.imwrite(os.path.join(DEMO_DIR, "puzzle_b2_free_path.png"), s2)
@@ -244,9 +247,9 @@ def main():
 
     # B1 Arabic Straight-Line
     g1, w1, p1 = _build_b1_arabic_demo()
-    with open(os.path.join(DATA_DIR, "words_ar.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(WORDS_DIR, "words_ar.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(w1) + "\n")
-    with open(os.path.join(DATA_DIR, "truth_ar.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(TRUTH_DIR, "truth_ar.json"), "w", encoding="utf-8") as f:
         json.dump({"grid": ["".join(r) for r in g1], "words": w1, "paths": p1}, f, indent=2, ensure_ascii=False)
     s1 = _render_sheet(g1, "لعبة البحث عن الكلمات", w1, font_name="tahoma.ttf", cell=78, is_arabic=True)
     cv2.imwrite(os.path.join(DEMO_DIR, "puzzle_b1_arabic.png"), s1)
@@ -254,9 +257,9 @@ def main():
 
     # Combined B1 + B2 Arabic Free-Path
     g3, w3, p3 = _build_b1_b2_demo()
-    with open(os.path.join(DATA_DIR, "words_ar_free_path.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(WORDS_DIR, "words_ar_free_path.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(w3) + "\n")
-    with open(os.path.join(DATA_DIR, "truth_ar_free_path.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(TRUTH_DIR, "truth_ar_free_path.json"), "w", encoding="utf-8") as f:
         json.dump({"grid": ["".join(r) for r in g3], "words": w3, "sample_paths": p3}, f, indent=2, ensure_ascii=False)
     s3 = _render_sheet(g3, "وصلة عربية - مسارات حرة", w3, font_name="tahoma.ttf", cell=78, is_arabic=True)
     cv2.imwrite(os.path.join(DEMO_DIR, "puzzle_b1_b2_arabic_free_path.png"), s3)

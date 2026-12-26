@@ -1,6 +1,6 @@
 """Show the 5 least certain cells with their top 3 candidates (T3).
 Orange frame = read wrongly.
-Usage: python experiments/t3_lowconf.py results/t2_warp_NAME.png experiments/Truth/truth_X.txt"""
+Usage: python experiments/t3_lowconf.py results/T2/t2_warp_NAME.png data/truth/truth_X.txt"""
 import os
 import sys
 
@@ -33,7 +33,9 @@ for score, r, c in cells:
     tiles.append(tile)
     print(f"row {r + 1} col {c + 1}: true {truth[r][c]}  top3 {[(ch, round(v, 2)) for ch, v in options]}")
 
-os.makedirs("results", exist_ok=True)
-out = os.path.join("results", "t3_lowconf_" + os.path.basename(sys.argv[1]))
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+out_dir = os.path.join(ROOT, "results", "T3")
+os.makedirs(out_dir, exist_ok=True)
+out = os.path.join(out_dir, "t3_lowconf_" + os.path.basename(sys.argv[1]))
 cv2.imwrite(out, np.hstack(tiles))
 print("saved", out)

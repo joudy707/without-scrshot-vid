@@ -49,7 +49,7 @@ def main(path):
                 lines.append(f"({r},{c}) -> unreadable, top3=[]")
         print("".join(row))
 
-    out_dir = os.path.join(ROOT, "results")
+    out_dir = os.path.join(ROOT, "results", "T3")
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.splitext(os.path.basename(path))[0]
     image_out = os.path.join(out_dir, f"t3_reader_{base}.png")

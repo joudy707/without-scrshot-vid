@@ -71,7 +71,7 @@ class TestP09Regressions(unittest.TestCase):
 
     def test_p09_5_mirror_preserves_recognition_and_flips_display_only(self):
         path = os.path.join("bonus", "demos", "scene_b2_tilted.png")
-        words_path = os.path.join("bonus", "data", "words_free_path.txt")
+        words_path = os.path.join("data", "words", "words_free_path.txt")
         frame = cv2.imread(path)
         with open(words_path, encoding="utf-8") as f:
             words = [w.strip().upper() for w in f if w.strip()]
@@ -136,7 +136,7 @@ class TestP09Regressions(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         try:
             frame = cv2.imread(os.path.join("bonus", "demos", "scene_b1_tilted.png"))
-            with open(os.path.join("bonus", "data", "words_ar.txt"), encoding="utf-8") as f:
+            with open(os.path.join("data", "words", "words_ar.txt"), encoding="utf-8") as f:
                 words = [w.strip() for w in f if w.strip()]
             out = solve_single_image(frame, "arabic", words, save_diag_dir=tmp)
             ddir = out["diag_dir"]

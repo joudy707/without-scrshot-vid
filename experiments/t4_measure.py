@@ -1,4 +1,4 @@
-"""T4 measurements on a video (or camera): python experiments/t4_measure.py video.mp4 words.txt
+"""T4 measurements on a video (or camera): python experiments/t4_measure.py video.mp4 data/words/words_10.txt
 Prints the percentage of frames that ran the full grid detection, the states and the speed."""
 import collections
 import json
@@ -47,5 +47,6 @@ out = {"frames": n,
        "median_ms_per_frame": round(float(np.median(ms)), 1),
        "median_fps": round(1000 / float(np.median(ms)), 1)}
 print(json.dumps(out, indent=2))
-os.makedirs("results", exist_ok=True)
-json.dump(out, open("results/t4_measure.json", "w"), indent=2)
+out_dir = os.path.join(os.path.dirname(__file__), "..", "results", "T4")
+os.makedirs(out_dir, exist_ok=True)
+json.dump(out, open(os.path.join(out_dir, "t4_measure.json"), "w"), indent=2)

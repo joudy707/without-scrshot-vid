@@ -1,5 +1,5 @@
 """Draw the ink projection profiles used to count rows and columns (T2).
-Usage: python experiments/t2_projection.py results/t2_warp_NAME.png"""
+Usage: python experiments/t2_projection.py results/T2/t2_warp_NAME.png"""
 import os
 import sys
 
@@ -38,8 +38,9 @@ def main(path):
         raise SystemExit("No letters found in this image")
     cols_img, cols = plot(ink.sum(0) / 255.0, "columns")
     rows_img, rows = plot(ink.sum(1) / 255.0, "rows")
-    os.makedirs("results", exist_ok=True)
-    out = os.path.join("results", "t2_projection_" + os.path.basename(path))
+    out_dir = os.path.join(os.path.dirname(__file__), "..", "results", "T2")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "t2_projection_" + os.path.basename(path))
     cv2.imwrite(out, np.vstack([cols_img, rows_img]))
     print(f"rows: {rows}  columns: {cols}  saved: {out}")
 

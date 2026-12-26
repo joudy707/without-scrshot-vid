@@ -1,6 +1,6 @@
 """T1 experiments: filters vs noise (PSNR + time), Otsu vs Adaptive, motion blur.
-Run: python experiments/t1_filters.py snapshots/snap_xxx.png
-Outputs go to results/ (CSV + images)."""
+Run: python experiments/t1_filters.py data/photos/snap_xxx.png
+Outputs go to results/T1/ (CSV + images) unless out_dir is given."""
 import csv
 import os
 import sys
@@ -64,8 +64,9 @@ def read_accuracy(img, truth, reader):
     return round(100 * correct / total, 2)
 
 
-def main(path, truth_path=None):
-    os.makedirs("results", exist_ok=True)
+def main(path, truth_path=None, out_dir=None):
+    out_dir = out_dir or os.path.join(ROOT, "results", "T1")
+    os.makedirs(out_dir, exist_ok=True)
     clean = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
     if clean is None:
         raise SystemExit(f"Could not read image: {path}")
@@ -89,26 +90,26 @@ def main(path, truth_path=None):
             ms = (time.perf_counter() - t0) * 100  # avg ms over 10 runs
             rows.append(["noise", sigma, name, round(cv2.PSNR(clean, out), 3), round(ms, 3),
                          read_accuracy(out, truth, reader)])
-            cv2.imwrite(f"results/noise{sigma}_{name}.png", out)
+            cv2.imwrite(os.path.join(out_dir, f"noise{sigma}_{name}.png"), out)
 
     # 2) Synthetic motion blur, followed by each denoising filter
     for k in (5, 15, 25):
         blurred = motion_blur(clean, k)
         rows.append(["motion_blur", k, "none", round(cv2.PSNR(clean, blurred), 3), 0.0,
                      read_accuracy(blurred, truth, reader)])
-        cv2.imwrite(f"results/blur_k{k}.png", blurred)
+        cv2.imwrite(os.path.join(out_dir, f"blur_k{k}.png"), blurred)
         for name, f in FILTERS.items():
             t0 = time.perf_counter()
             out = f(blurred)
             ms = (time.perf_counter() - t0) * 1000
             rows.append(["motion_blur", k, name, round(cv2.PSNR(clean, out), 3), round(ms, 3),
                          read_accuracy(out, truth, reader)])
-            cv2.imwrite(f"results/blur{k}_{name}.png", out)
+            cv2.imwrite(os.path.join(out_dir, f"blur{k}_{name}.png"), out)
 
     # 3) Otsu vs Adaptive on uneven lighting, evaluated by reading accuracy.
     uneven = uneven_light(clean)
     for name, b in zip(("otsu", "adaptive"), thresholds(uneven)):
-        cv2.imwrite(f"results/uneven_{name}.png", b)
+        cv2.imwrite(os.path.join(out_dir, f"uneven_{name}.png"), b)
         start = time.perf_counter()
         for _ in range(10):
             result = thresholds(uneven)[0 if name == "otsu" else 1]
@@ -116,11 +117,11 @@ def main(path, truth_path=None):
         rows.append(["uneven_light", "gradient_0.35_to_1.0", name, "", round(ms, 3),
                      read_accuracy(b, truth, reader)])
 
-    with open("results/t1_filters.csv", "w", newline="") as f:
+    with open(os.path.join(out_dir, "t1_filters.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["test", "level", "method", "psnr_db", "time_ms", "letter_accuracy_percent"])
         w.writerows(rows)
-    print("Saved results/t1_filters.csv and images")
+    print("Saved", os.path.join(out_dir, "t1_filters.csv"), "and images")
 
 
 if __name__ == "__main__":
